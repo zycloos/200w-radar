@@ -18,7 +18,7 @@ Es braucht keinen eigenen Server, keinen App Store und kein Apple-Developer-Kont
   | im Blick | bis 10 % darüber (nur im Dashboard) |
   | darunter | mehr als 1,5 % darunter |
 
-- **Push:** eine gebündelte Telegram-Nachricht pro Lauf, und nur bei einem Wechsel: „nähert sich“, „am 200W angekommen“, „unter den 200W gefallen“, „testet den 200W von unten“, „zurück über dem 200W“. Dieselbe Meldung für dieselbe Aktie kommt frühestens nach 14 Tagen wieder. Freitags kommt ein kurzer Wochenüberblick, auch wenn sich nichts geändert hat – so merkst du, dass das Radar noch läuft. Schlägt ein Lauf fehl, kommt eine Warnung.
+- **Push:** eine gebündelte Telegram-Nachricht je Lauf, und nur bei einem Wechsel: „nähert sich“, „am 200W angekommen“, „unter den 200W gefallen“, „testet den 200W von unten“, „zurück über dem 200W“. Dieselbe Meldung für dieselbe Aktie kommt frühestens nach 14 Tagen wieder. Freitags nach US-Börsenschluss kommt ein kurzer Wochenüberblick, sofern dieser Lauf keinen Wechsel meldet – so merkst du, dass das Radar noch läuft. Schlägt ein Lauf fehl, kommt eine Warnung.
 
 ## Einrichten
 
@@ -49,7 +49,7 @@ Im Repository unter **Settings → Secrets and variables → Actions → New rep
 
 ### 5. Ersten Lauf starten
 
-Im Tab **Actions** den Workflow „200W-Radar“ wählen und **Run workflow** drücken. Der Lauf dauert ein paar Minuten. Danach bekommst du eine Start-Nachricht mit den Aktien, die dem 200W gerade am nächsten sind; Wechsel-Meldungen gibt es ab dem zweiten Lauf. Ab dann läuft es montags bis freitags um 21:40 UTC von selbst (nach US-Börsenschluss; die Uhrzeit steht in `.github/workflows/radar.yml`).
+Im Tab **Actions** den Workflow „200W-Radar“ wählen und **Run workflow** drücken. Der Lauf dauert ein paar Minuten. Danach bekommst du eine Start-Nachricht mit den Aktien, die dem 200W gerade am nächsten sind; Wechsel-Meldungen gibt es ab dem zweiten Lauf. Ab dann läuft es montags bis freitags von selbst: stündlich während der Handelszeiten und einmal um 21:40 UTC nach US-Börsenschluss (die Zeiten stehen in `.github/workflows/radar.yml`).
 
 ### 6. Aufs iPhone legen
 

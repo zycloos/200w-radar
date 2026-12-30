@@ -119,7 +119,15 @@ def build_data(universe: dict, stocks: list[dict], skipped: list[dict], state: d
     }
 
 
-def push(events: list[dict], data: dict, first_run: bool, cfg: Config, today: date) -> None:
+def summary_due(state: dict, cfg: Config, now: datetime) -> bool:
+    """Wochenüberblick: einmal pro Woche, beim Freitagslauf nach US-Börsenschluss."""
+    week = "{}-W{:02d}".format(*now.isocalendar()[:2])
+    return (cfg.alerts.weekly_summary and now.weekday() == 4 and now.hour >= 21
+            and state.get("summary_week") != week)
+
+
+def push(events: list[dict], data: dict, first_run: bool, cfg: Config, today: date,
+         weekly: bool = False) -> None:
     counts, total = data["counts"], len(data["stocks"])
     url = os.environ.get("DASHBOARD_URL", "").strip() or None
     closest = [{"name": s["n"], "symbol": s["s"], "dist": s["d"]} for s in data["stocks"][:8]]
@@ -127,7 +135,7 @@ def push(events: list[dict], data: dict, first_run: bool, cfg: Config, today: da
         text = notify.build_overview_message("Start", closest, counts, total, today, url)
     elif events:
         text = notify.build_events_message(events, counts, total, today, url, cfg.alerts.max_per_group)
-    elif cfg.alerts.weekly_summary and today.weekday() == 4:
+    elif weekly:
         text = notify.build_overview_message("Wochenüberblick", closest[:5], counts, total, today, url)
     else:
         log("Keine Statuswechsel – keine Nachricht.")
@@ -160,7 +168,11 @@ def run_real(cfg: Config, send_push: bool) -> None:
     log(f"{len(out)} Aktien ausgewertet, {len(skipped)} ausgelassen, {len(events)} Meldungen. "
         f"Zonen: {data['counts']}")
     if send_push:
-        push(events, data, first_run, cfg, today)
+        weekly = not first_run and not events and summary_due(state, cfg, now)
+        push(events, data, first_run, cfg, today, weekly)
+        if weekly:      # erst nach dem Versand merken, damit ein Fehlschlag nachgeholt wird
+            state["summary_week"] = "{}-W{:02d}".format(*now.isocalendar()[:2])
+            write_json(STATE_JSON, state, indent=1)
 
 
 def run_demo(cfg: Config) -> None:

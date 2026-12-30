@@ -236,3 +236,18 @@ def test_full_run_start_message_then_events_then_aborts_on_bad_data(offline_run)
     assert "Lauf fehlgeschlagen" in world["sent"][2] and "20 von 88" in world["sent"][2]
     kept = json.loads((tmp / "docs" / "data.json").read_text(encoding="utf-8"))
     assert kept["generated"] == second["generated"]            # alter Stand bleibt erhalten
+
+
+def test_weekly_summary_only_once_and_only_after_us_close():
+    from datetime import datetime, timezone
+    from radar.run import summary_due
+    cfg = Config()
+    friday_noon = datetime(2027, 1, 8, 12, 7, tzinfo=timezone.utc)
+    friday_close = datetime(2027, 1, 8, 21, 40, tzinfo=timezone.utc)
+    thursday_close = datetime(2027, 1, 7, 21, 40, tzinfo=timezone.utc)
+    assert not summary_due({}, cfg, friday_noon)            # stündlicher Lauf am Freitag: nein
+    assert not summary_due({}, cfg, thursday_close)
+    assert summary_due({}, cfg, friday_close)
+    assert not summary_due({"summary_week": "2027-W01"}, cfg, friday_close)   # schon verschickt
+    cfg.alerts.weekly_summary = False
+    assert not summary_due({}, cfg, friday_close)

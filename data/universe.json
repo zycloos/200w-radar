@@ -1,0 +1,2234 @@
+{
+ "source": "iShares MSCI ACWI ETF",
+ "as_of": "2026-12-29",
+ "fetched": "2026-12-30",
+ "fingerprint": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf/latest-holdings.csv|25|100",
+ "fallback": false,
+ "stocks": [
+  {
+   "symbol": "AAPL",
+   "name": "Apple",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 5.12
+  },
+  {
+   "symbol": "MSFT",
+   "name": "Microsoft",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 3.33
+  },
+  {
+   "symbol": "NVDA",
+   "name": "Nvidia",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 3.28
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "Alphabet",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 3.06
+  },
+  {
+   "symbol": "AMZN",
+   "name": "Amazon Com",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 2.72
+  },
+  {
+   "symbol": "AVGO",
+   "name": "Broadcom",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 1.85
+  },
+  {
+   "symbol": "META",
+   "name": "META Platforms",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 1.63
+  },
+  {
+   "symbol": "2330.TW",
+   "name": "Taiwan Semiconductor Manufacturing",
+   "sector": "Information Technology",
+   "country": "Taiwan",
+   "currency": "TWD",
+   "weight": 1.63
+  },
+  {
+   "symbol": "TSLA",
+   "name": "Tesla",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 1.13
+  },
+  {
+   "symbol": "LLY",
+   "name": "Eli Lilly",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 1.1
+  },
+  {
+   "symbol": "BRK-B",
+   "name": "Berkshire Hathaway",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.85
+  },
+  {
+   "symbol": "JPM",
+   "name": "JPMorgan Chase",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.84
+  },
+  {
+   "symbol": "MU",
+   "name": "Micron Technology",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.82
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.8
+  },
+  {
+   "symbol": "V",
+   "name": "Visa",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.77
+  },
+  {
+   "symbol": "005930.KS",
+   "name": "Samsung Electronics",
+   "sector": "Information Technology",
+   "country": "Korea (South)",
+   "currency": "KRW",
+   "weight": 0.75
+  },
+  {
+   "symbol": "XOM",
+   "name": "Exxonmobil Holdings",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.69
+  },
+  {
+   "symbol": "JNJ",
+   "name": "Johnson & Johnson",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.64
+  },
+  {
+   "symbol": "MA",
+   "name": "Mastercard",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.56
+  },
+  {
+   "symbol": "WMT",
+   "name": "Walmart",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.56
+  },
+  {
+   "symbol": "ASML.AS",
+   "name": "ASML Holding",
+   "sector": "Information Technology",
+   "country": "Netherlands",
+   "currency": "EUR",
+   "weight": 0.55
+  },
+  {
+   "symbol": "CSCO",
+   "name": "Cisco Systems",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.54
+  },
+  {
+   "symbol": "ABBV",
+   "name": "AbbVie",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.53
+  },
+  {
+   "symbol": "000660.KS",
+   "name": "SK Hynix",
+   "sector": "Information Technology",
+   "country": "Korea (South)",
+   "currency": "KRW",
+   "weight": 0.5
+  },
+  {
+   "symbol": "COST",
+   "name": "Costco Wholesale",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.48
+  },
+  {
+   "symbol": "PLTR",
+   "name": "Palantir Technologies",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.47
+  },
+  {
+   "symbol": "PANW",
+   "name": "Palo Alto Networks",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.42
+  },
+  {
+   "symbol": "PG",
+   "name": "Procter & Gamble",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.42
+  },
+  {
+   "symbol": "CVX",
+   "name": "Chevron",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.4
+  },
+  {
+   "symbol": "KO",
+   "name": "Coca-Cola",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.37
+  },
+  {
+   "symbol": "GE",
+   "name": "GE Aerospace",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.37
+  },
+  {
+   "symbol": "MRK",
+   "name": "Merck",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.37
+  },
+  {
+   "symbol": "ROP.SW",
+   "name": "Roche PS Par",
+   "sector": "Health Care",
+   "country": "Switzerland",
+   "currency": "CHF",
+   "weight": 0.34
+  },
+  {
+   "symbol": "HD",
+   "name": "Home Depot",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.34
+  },
+  {
+   "symbol": "UNH",
+   "name": "UnitedHealth Group",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.33
+  },
+  {
+   "symbol": "BAC",
+   "name": "Bank Of America",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.31
+  },
+  {
+   "symbol": "PM",
+   "name": "Philip Morris International",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.3
+  },
+  {
+   "symbol": "RTX",
+   "name": "RTX",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.28
+  },
+  {
+   "symbol": "SHEL.L",
+   "name": "Shell",
+   "sector": "Energy",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.28
+  },
+  {
+   "symbol": "NOVN.SW",
+   "name": "Novartis",
+   "sector": "Health Care",
+   "country": "Switzerland",
+   "currency": "CHF",
+   "weight": 0.28
+  },
+  {
+   "symbol": "0700.HK",
+   "name": "Tencent Holdings",
+   "sector": "Communication",
+   "country": "China",
+   "currency": "HKD",
+   "weight": 0.28
+  },
+  {
+   "symbol": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.28
+  },
+  {
+   "symbol": "CAT",
+   "name": "Caterpillar",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.28
+  },
+  {
+   "symbol": "IBM",
+   "name": "International Business Machines",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.27
+  },
+  {
+   "symbol": "TXN",
+   "name": "Texas Instrument",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.27
+  },
+  {
+   "symbol": "INTC",
+   "name": "Intel",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.27
+  },
+  {
+   "symbol": "AZN.L",
+   "name": "AstraZeneca",
+   "sector": "Health Care",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.27
+  },
+  {
+   "symbol": "CRWD",
+   "name": "Crowdstrike Holdings",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.27
+  },
+  {
+   "symbol": "NFLX",
+   "name": "Netflix",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.27
+  },
+  {
+   "symbol": "NESN.SW",
+   "name": "Nestlé",
+   "sector": "Consumer Staples",
+   "country": "Switzerland",
+   "currency": "CHF",
+   "weight": 0.27
+  },
+  {
+   "symbol": "AMGN",
+   "name": "Amgen",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.26
+  },
+  {
+   "symbol": "RY.TO",
+   "name": "Royal Bank Of Canada",
+   "sector": "Financials",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.26
+  },
+  {
+   "symbol": "ANET",
+   "name": "Arista Networks",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.26
+  },
+  {
+   "symbol": "HSBA.L",
+   "name": "HSBC Holdings",
+   "sector": "Financials",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.25
+  },
+  {
+   "symbol": "WFC",
+   "name": "Wells Fargo",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.24
+  },
+  {
+   "symbol": "GS",
+   "name": "Goldman Sachs Group",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.24
+  },
+  {
+   "symbol": "AMAT",
+   "name": "Applied Material",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.24
+  },
+  {
+   "symbol": "LIN",
+   "name": "Linde",
+   "sector": "Materials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.24
+  },
+  {
+   "symbol": "DIS",
+   "name": "Walt Disney",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.24
+  },
+  {
+   "symbol": "LRCX",
+   "name": "Lam Research",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.23
+  },
+  {
+   "symbol": "GEV",
+   "name": "GE Vernova",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.22
+  },
+  {
+   "symbol": "VZ",
+   "name": "Verizon Communications",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.22
+  },
+  {
+   "symbol": "SHOP.TO",
+   "name": "Shopify Subordinate Voting",
+   "sector": "Information Technology",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.22
+  },
+  {
+   "symbol": "ORCL",
+   "name": "Oracle",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.22
+  },
+  {
+   "symbol": "7203.T",
+   "name": "Toyota Motor",
+   "sector": "Consumer Discretionary",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.21
+  },
+  {
+   "symbol": "GILD",
+   "name": "Gilead Sciences",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.21
+  },
+  {
+   "symbol": "MCD",
+   "name": "McDonald's",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.21
+  },
+  {
+   "symbol": "8306.T",
+   "name": "Mitsubishi Ufj Financial Group",
+   "sector": "Financials",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.21
+  },
+  {
+   "symbol": "SIE.DE",
+   "name": "Siemens N",
+   "sector": "Industrials",
+   "country": "Germany",
+   "currency": "EUR",
+   "weight": 0.21
+  },
+  {
+   "symbol": "MS",
+   "name": "Morgan Stanley",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.2
+  },
+  {
+   "symbol": "ALV.DE",
+   "name": "Allianz",
+   "sector": "Financials",
+   "country": "Germany",
+   "currency": "EUR",
+   "weight": 0.2
+  },
+  {
+   "symbol": "BHP.AX",
+   "name": "BHP Group",
+   "sector": "Materials",
+   "country": "Australia",
+   "currency": "AUD",
+   "weight": 0.2
+  },
+  {
+   "symbol": "APH",
+   "name": "Amphenol",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.2
+  },
+  {
+   "symbol": "SAP.DE",
+   "name": "SAP",
+   "sector": "Information Technology",
+   "country": "Germany",
+   "currency": "EUR",
+   "weight": 0.2
+  },
+  {
+   "symbol": "PEP",
+   "name": "Pepsico",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.2
+  },
+  {
+   "symbol": "WELL",
+   "name": "Welltower",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.19
+  },
+  {
+   "symbol": "ABT",
+   "name": "Abbott Laboratories",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.19
+  },
+  {
+   "symbol": "KLAC",
+   "name": "KLA",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.19
+  },
+  {
+   "symbol": "C",
+   "name": "Citigroup",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.19
+  },
+  {
+   "symbol": "9988.HK",
+   "name": "Alibaba Group Holding",
+   "sector": "Consumer Discretionary",
+   "country": "China",
+   "currency": "HKD",
+   "weight": 0.19
+  },
+  {
+   "symbol": "TD.TO",
+   "name": "Toronto Dominion",
+   "sector": "Financials",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.19
+  },
+  {
+   "symbol": "CBA.AX",
+   "name": "Commonwealth Bank Of Australia",
+   "sector": "Financials",
+   "country": "Australia",
+   "currency": "AUD",
+   "weight": 0.18
+  },
+  {
+   "symbol": "NEE",
+   "name": "Nextera Energy",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.18
+  },
+  {
+   "symbol": "ADI",
+   "name": "Analog Devices",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.18
+  },
+  {
+   "symbol": "QCOM",
+   "name": "Qualcomm",
+   "sector": "Information Technology",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.18
+  },
+  {
+   "symbol": "UNP",
+   "name": "Union Pacific",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.18
+  },
+  {
+   "symbol": "BLK",
+   "name": "BlackRock",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.17
+  },
+  {
+   "symbol": "T",
+   "name": "AT&T",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.17
+  },
+  {
+   "symbol": "TTE.PA",
+   "name": "TotalEnergies",
+   "sector": "Energy",
+   "country": "France",
+   "currency": "EUR",
+   "weight": 0.17
+  },
+  {
+   "symbol": "COP",
+   "name": "ConocoPhillips",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.17
+  },
+  {
+   "symbol": "SAN.MC",
+   "name": "Banco Santander",
+   "sector": "Financials",
+   "country": "Spain",
+   "currency": "EUR",
+   "weight": 0.17
+  },
+  {
+   "symbol": "6501.T",
+   "name": "Hitachi",
+   "sector": "Industrials",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.17
+  },
+  {
+   "symbol": "AXP",
+   "name": "American Express",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.16
+  },
+  {
+   "symbol": "IBE.MC",
+   "name": "Iberdrola",
+   "sector": "Utilities",
+   "country": "Spain",
+   "currency": "EUR",
+   "weight": 0.16
+  },
+  {
+   "symbol": "2454.TW",
+   "name": "Mediatek",
+   "sector": "Information Technology",
+   "country": "Taiwan",
+   "currency": "TWD",
+   "weight": 0.16
+  },
+  {
+   "symbol": "TJX",
+   "name": "TJX",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.16
+  },
+  {
+   "symbol": "RR.L",
+   "name": "Rolls-Royce Holdings",
+   "sector": "Industrials",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.16
+  },
+  {
+   "symbol": "SCHW",
+   "name": "Charles Schwab",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.16
+  },
+  {
+   "symbol": "DE",
+   "name": "Deere",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.16
+  },
+  {
+   "symbol": "ISRG",
+   "name": "Intuitive Surgical",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.16
+  },
+  {
+   "symbol": "6758.T",
+   "name": "Sony Group",
+   "sector": "Consumer Discretionary",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.16
+  },
+  {
+   "symbol": "PFE",
+   "name": "Pfizer",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.16
+  },
+  {
+   "symbol": "DHR",
+   "name": "Danaher",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.16
+  },
+  {
+   "symbol": "SPGI",
+   "name": "S&P Global",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.15
+  },
+  {
+   "symbol": "SU.PA",
+   "name": "Schneider Electric",
+   "sector": "Industrials",
+   "country": "France",
+   "currency": "EUR",
+   "weight": 0.14
+  },
+  {
+   "symbol": "ULVR.L",
+   "name": "Unilever",
+   "sector": "Consumer Staples",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.14
+  },
+  {
+   "symbol": "UBSG.SW",
+   "name": "UBS Group",
+   "sector": "Financials",
+   "country": "Switzerland",
+   "currency": "CHF",
+   "weight": 0.14
+  },
+  {
+   "symbol": "PGR",
+   "name": "Progressive",
+   "sector": "Financials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.14
+  },
+  {
+   "symbol": "8316.T",
+   "name": "Sumitomo Mitsui Financial Group",
+   "sector": "Financials",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.14
+  },
+  {
+   "symbol": "UCG.MI",
+   "name": "Unicredit",
+   "sector": "Financials",
+   "country": "Italy",
+   "currency": "EUR",
+   "weight": 0.14
+  },
+  {
+   "symbol": "6098.T",
+   "name": "Recruit Holdings",
+   "sector": "Industrials",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.14
+  },
+  {
+   "symbol": "VRTX",
+   "name": "Vertex Pharmaceuticals",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.14
+  },
+  {
+   "symbol": "AIR.PA",
+   "name": "Airbus Group",
+   "sector": "Industrials",
+   "country": "France",
+   "currency": "EUR",
+   "weight": 0.13
+  },
+  {
+   "symbol": "BBVA.MC",
+   "name": "Banco Bilbao Vizcaya Argentaria",
+   "sector": "Financials",
+   "country": "Spain",
+   "currency": "EUR",
+   "weight": 0.13
+  },
+  {
+   "symbol": "LMT",
+   "name": "Lockheed Martin",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.13
+  },
+  {
+   "symbol": "MO",
+   "name": "Altria Group",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.13
+  },
+  {
+   "symbol": "MCK",
+   "name": "Mckesson",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.13
+  },
+  {
+   "symbol": "NOVO-B.CO",
+   "name": "Novo Nordisk",
+   "sector": "Health Care",
+   "country": "Denmark",
+   "currency": "DKK",
+   "weight": 0.13
+  },
+  {
+   "symbol": "ETN",
+   "name": "Eaton",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.13
+  },
+  {
+   "symbol": "ADP",
+   "name": "Automatic Data Processing",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.13
+  },
+  {
+   "symbol": "ABBN.SW",
+   "name": "ABB",
+   "sector": "Industrials",
+   "country": "Switzerland",
+   "currency": "CHF",
+   "weight": 0.13
+  },
+  {
+   "symbol": "PLD",
+   "name": "Prologis Reit",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.13
+  },
+  {
+   "symbol": "LOW",
+   "name": "Lowes Companies",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.13
+  },
+  {
+   "symbol": "SAF.PA",
+   "name": "Safran",
+   "sector": "Industrials",
+   "country": "France",
+   "currency": "EUR",
+   "weight": 0.13
+  },
+  {
+   "symbol": "AI.PA",
+   "name": "Lair Liquide Societe Anonyme Pour",
+   "sector": "Materials",
+   "country": "France",
+   "currency": "EUR",
+   "weight": 0.13
+  },
+  {
+   "symbol": "SBUX",
+   "name": "Starbucks",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.13
+  },
+  {
+   "symbol": "PH",
+   "name": "Parker-Hannifin",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.12
+  },
+  {
+   "symbol": "BA",
+   "name": "Boeing",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.12
+  },
+  {
+   "symbol": "MDT",
+   "name": "Medtronic",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.12
+  },
+  {
+   "symbol": "BATS.L",
+   "name": "British American Tobacco",
+   "sector": "Consumer Staples",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.12
+  },
+  {
+   "symbol": "SAN.PA",
+   "name": "Sanofi",
+   "sector": "Health Care",
+   "country": "France",
+   "currency": "EUR",
+   "weight": 0.12
+  },
+  {
+   "symbol": "ENR.DE",
+   "name": "Siemens Energy N",
+   "sector": "Industrials",
+   "country": "Germany",
+   "currency": "EUR",
+   "weight": 0.12
+  },
+  {
+   "symbol": "BP.L",
+   "name": "BP",
+   "sector": "Energy",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.12
+  },
+  {
+   "symbol": "APP",
+   "name": "Applovin",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.12
+  },
+  {
+   "symbol": "BKNG",
+   "name": "Booking Holdings",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.12
+  },
+  {
+   "symbol": "RIO.L",
+   "name": "RIO Tinto",
+   "sector": "Materials",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.12
+  },
+  {
+   "symbol": "BMY",
+   "name": "Bristol Myers Squibb",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "OR.PA",
+   "name": "L'Oréal",
+   "sector": "Consumer Staples",
+   "country": "France",
+   "currency": "EUR",
+   "weight": 0.11
+  },
+  {
+   "symbol": "NEM",
+   "name": "Newmont",
+   "sector": "Materials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "ENB.TO",
+   "name": "Enbridge",
+   "sector": "Energy",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "VLO",
+   "name": "Valero Energy",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "SO",
+   "name": "Southern",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "SPCX",
+   "name": "Space Exploration Technologies Cor",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "MPC",
+   "name": "Marathon Petroleum",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "REGN",
+   "name": "Regeneron Pharmaceuticals",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "DTE.DE",
+   "name": "Deutsche Telekom N",
+   "sector": "Communication",
+   "country": "Germany",
+   "currency": "EUR",
+   "weight": 0.11
+  },
+  {
+   "symbol": "EQIX",
+   "name": "Equinix Reit",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "UBER",
+   "name": "UBER Technologies",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "PSX",
+   "name": "Phillips 66",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "CFR.SW",
+   "name": "Compagnie Financiere Richemont",
+   "sector": "Consumer Discretionary",
+   "country": "Switzerland",
+   "currency": "CHF",
+   "weight": 0.11
+  },
+  {
+   "symbol": "CVS",
+   "name": "CVS Health",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.11
+  },
+  {
+   "symbol": "SYK",
+   "name": "Stryker",
+   "sector": "Health Care",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.1
+  },
+  {
+   "symbol": "DUK",
+   "name": "Duke Energy",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.1
+  },
+  {
+   "symbol": "PWR",
+   "name": "Quanta Services",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.1
+  },
+  {
+   "symbol": "9984.T",
+   "name": "Softbank Group",
+   "sector": "Communication",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.1
+  },
+  {
+   "symbol": "HWM",
+   "name": "Howmet Aerospace",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.1
+  },
+  {
+   "symbol": "GSK.L",
+   "name": "GlaxoSmithKline",
+   "sector": "Health Care",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.1
+  },
+  {
+   "symbol": "CMCSA",
+   "name": "Comcast",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.1
+  },
+  {
+   "symbol": "8058.T",
+   "name": "Mitsubishi",
+   "sector": "Industrials",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.1
+  },
+  {
+   "symbol": "WM",
+   "name": "Waste Management",
+   "sector": "Industrials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.1
+  },
+  {
+   "symbol": "MC.PA",
+   "name": "LVMH",
+   "sector": "Consumer Discretionary",
+   "country": "France",
+   "currency": "EUR",
+   "weight": 0.1
+  },
+  {
+   "symbol": "CNQ.TO",
+   "name": "Canadian Natural Resources",
+   "sector": "Energy",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.1
+  },
+  {
+   "symbol": "AMT",
+   "name": "American Tower Reit",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.1
+  },
+  {
+   "symbol": "SPOT",
+   "name": "Spotify Technology",
+   "sector": "Communication",
+   "country": "Sweden",
+   "currency": "USD",
+   "weight": 0.09
+  },
+  {
+   "symbol": "WMB",
+   "name": "Williams",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.09
+  },
+  {
+   "symbol": "MAR",
+   "name": "Marriott International",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.09
+  },
+  {
+   "symbol": "CEG",
+   "name": "Constellation Energy",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.09
+  },
+  {
+   "symbol": "AEM.TO",
+   "name": "Agnico Eagle Mines",
+   "sector": "Materials",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.09
+  },
+  {
+   "symbol": "TMUS",
+   "name": "T Mobile US",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.09
+  },
+  {
+   "symbol": "MDLZ",
+   "name": "Mondelez International",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.09
+  },
+  {
+   "symbol": "ENEL.MI",
+   "name": "ENEL",
+   "sector": "Utilities",
+   "country": "Italy",
+   "currency": "EUR",
+   "weight": 0.08
+  },
+  {
+   "symbol": "SU.TO",
+   "name": "Suncor Energy",
+   "sector": "Energy",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.08
+  },
+  {
+   "symbol": "NG.L",
+   "name": "National Grid",
+   "sector": "Utilities",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.08
+  },
+  {
+   "symbol": "9983.T",
+   "name": "Fast Retailing",
+   "sector": "Consumer Discretionary",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.08
+  },
+  {
+   "symbol": "HLT",
+   "name": "Hilton Worldwide Holdings",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.08
+  },
+  {
+   "symbol": "ECL",
+   "name": "Ecolab",
+   "sector": "Materials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.08
+  },
+  {
+   "symbol": "RCL",
+   "name": "Royal Caribbean Group",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.08
+  },
+  {
+   "symbol": "GM",
+   "name": "General Motors",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.08
+  },
+  {
+   "symbol": "EOG",
+   "name": "EOG Resources",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.08
+  },
+  {
+   "symbol": "ABNB",
+   "name": "Airbnb",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.08
+  },
+  {
+   "symbol": "SHW",
+   "name": "Sherwin Williams",
+   "sector": "Materials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.08
+  },
+  {
+   "symbol": "RELIANCE.NS",
+   "name": "RELIANCE Industries",
+   "sector": "Energy",
+   "country": "India",
+   "currency": "INR",
+   "weight": 0.08
+  },
+  {
+   "symbol": "ORLY",
+   "name": "Oreilly Automotive",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.08
+  },
+  {
+   "symbol": "TGT",
+   "name": "Target",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.08
+  },
+  {
+   "symbol": "CL",
+   "name": "Colgate-Palmolive",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.08
+  },
+  {
+   "symbol": "SPG",
+   "name": "Simon Property Group Reit",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "FCX",
+   "name": "Freeport Mcmoran",
+   "sector": "Materials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "TRP.TO",
+   "name": "TC Energy",
+   "sector": "Energy",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "SLB",
+   "name": "SLB",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "MELI",
+   "name": "MercadoLibre",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "TRGP",
+   "name": "Targa Resources",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "ITX.MC",
+   "name": "Industria De Diseno Textil",
+   "sector": "Consumer Discretionary",
+   "country": "Spain",
+   "currency": "EUR",
+   "weight": 0.07
+  },
+  {
+   "symbol": "LNG",
+   "name": "Cheniere Energy",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "AEP",
+   "name": "American Electric Power",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "ABI.BR",
+   "name": "Anheuser-Busch Inbev",
+   "sector": "Consumer Staples",
+   "country": "Belgium",
+   "currency": "EUR",
+   "weight": 0.07
+  },
+  {
+   "symbol": "DASH",
+   "name": "Doordash",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "NUE",
+   "name": "Nucor",
+   "sector": "Materials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "APD",
+   "name": "Air Products And Chemicals",
+   "sector": "Materials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "KMI",
+   "name": "Kinder Morgan",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "7974.T",
+   "name": "Nintendo",
+   "sector": "Communication",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.07
+  },
+  {
+   "symbol": "DLR",
+   "name": "Digital Realty Trust Reit",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "MNST",
+   "name": "Monster Beverage",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.07
+  },
+  {
+   "symbol": "KMB",
+   "name": "Kimberly Clark",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.06
+  },
+  {
+   "symbol": "ROST",
+   "name": "Ross Stores",
+   "sector": "Consumer Discretionary",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.06
+  },
+  {
+   "symbol": "WPM.TO",
+   "name": "Wheaton Precious Metals",
+   "sector": "Materials",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.06
+  },
+  {
+   "symbol": "OKE",
+   "name": "Oneok",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.06
+  },
+  {
+   "symbol": "D",
+   "name": "Dominion Energy",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.06
+  },
+  {
+   "symbol": "GLEN.L",
+   "name": "Glencore",
+   "sector": "Materials",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.06
+  },
+  {
+   "symbol": "CPG.L",
+   "name": "Compass Group",
+   "sector": "Consumer Discretionary",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.06
+  },
+  {
+   "symbol": "ABX.TO",
+   "name": "Barrick Mining",
+   "sector": "Materials",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.06
+  },
+  {
+   "symbol": "BHARTIARTL.NS",
+   "name": "Bharti Airtel",
+   "sector": "Communication",
+   "country": "India",
+   "currency": "INR",
+   "weight": 0.06
+  },
+  {
+   "symbol": "O",
+   "name": "Realty Income Reit",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.06
+  },
+  {
+   "symbol": "CRH",
+   "name": "CRH Public",
+   "sector": "Materials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.06
+  },
+  {
+   "symbol": "PSA",
+   "name": "Public Storage Reit",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.06
+  },
+  {
+   "symbol": "4063.T",
+   "name": "Shin Etsu Chemical",
+   "sector": "Materials",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.06
+  },
+  {
+   "symbol": "SRE",
+   "name": "Sempra",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "DGE.L",
+   "name": "Diageo",
+   "sector": "Consumer Staples",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.05
+  },
+  {
+   "symbol": "XEL",
+   "name": "Xcel Energy",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "9433.T",
+   "name": "KDDI",
+   "sector": "Communication",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.05
+  },
+  {
+   "symbol": "VMRK",
+   "name": "Vivmark Residential",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "VST",
+   "name": "Vistra",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "BKR",
+   "name": "Baker Hughes",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "FNV.TO",
+   "name": "Franco Nevada",
+   "sector": "Materials",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "RBLX",
+   "name": "Roblox",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "ENI.MI",
+   "name": "ENI",
+   "sector": "Energy",
+   "country": "Italy",
+   "currency": "EUR",
+   "weight": 0.05
+  },
+  {
+   "symbol": "ENGI.PA",
+   "name": "Engie",
+   "sector": "Utilities",
+   "country": "France",
+   "currency": "EUR",
+   "weight": 0.05
+  },
+  {
+   "symbol": "VTR",
+   "name": "Ventas Reit",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "DVN",
+   "name": "Devon Energy",
+   "sector": "Energy",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "BAS.DE",
+   "name": "Basf N",
+   "sector": "Materials",
+   "country": "Germany",
+   "currency": "EUR",
+   "weight": 0.05
+  },
+  {
+   "symbol": "ETR",
+   "name": "Entergy",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "EOAN.DE",
+   "name": "E On N",
+   "sector": "Utilities",
+   "country": "Germany",
+   "currency": "EUR",
+   "weight": 0.05
+  },
+  {
+   "symbol": "VYLR",
+   "name": "Vylor",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "9434.T",
+   "name": "Softbank",
+   "sector": "Communication",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.05
+  },
+  {
+   "symbol": "TSCO.L",
+   "name": "Tesco",
+   "sector": "Consumer Staples",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.05
+  },
+  {
+   "symbol": "EXC",
+   "name": "Exelon",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "KDP",
+   "name": "Keurig DR Pepper",
+   "sector": "Consumer Staples",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "GIVN.SW",
+   "name": "Givaudan",
+   "sector": "Materials",
+   "country": "Switzerland",
+   "currency": "CHF",
+   "weight": 0.05
+  },
+  {
+   "symbol": "HOLN.SW",
+   "name": "Holcim",
+   "sector": "Materials",
+   "country": "Switzerland",
+   "currency": "CHF",
+   "weight": 0.05
+  },
+  {
+   "symbol": "ED",
+   "name": "Consolidated Edison",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.05
+  },
+  {
+   "symbol": "BN.PA",
+   "name": "Danone",
+   "sector": "Consumer Staples",
+   "country": "France",
+   "currency": "EUR",
+   "weight": 0.04
+  },
+  {
+   "symbol": "AAL.L",
+   "name": "Anglo American",
+   "sector": "Materials",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.04
+  },
+  {
+   "symbol": "ATD.TO",
+   "name": "Alimentation Couche Tard",
+   "sector": "Consumer Staples",
+   "country": "Canada",
+   "currency": "CAD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "2914.T",
+   "name": "Japan Tobacco",
+   "sector": "Consumer Staples",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.04
+  },
+  {
+   "symbol": "RWE.DE",
+   "name": "RWE",
+   "sector": "Utilities",
+   "country": "Germany",
+   "currency": "EUR",
+   "weight": 0.04
+  },
+  {
+   "symbol": "SSE.L",
+   "name": "SSE",
+   "sector": "Utilities",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.04
+  },
+  {
+   "symbol": "RKT.L",
+   "name": "Reckitt Benckiser Group",
+   "sector": "Consumer Staples",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.04
+  },
+  {
+   "symbol": "2222.SR",
+   "name": "Saudi Arabian Oil",
+   "sector": "Energy",
+   "country": "Saudi Arabia",
+   "currency": "SAR",
+   "weight": 0.04
+  },
+  {
+   "symbol": "CBRE",
+   "name": "CBRE Group",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "CCI",
+   "name": "Crown Castle",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "9999.HK",
+   "name": "Netease",
+   "sector": "Communication",
+   "country": "China",
+   "currency": "HKD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "GMG.AX",
+   "name": "Goodman Group Units",
+   "sector": "Real Estate",
+   "country": "Australia",
+   "currency": "AUD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "ANG.JO",
+   "name": "Anglogold Ashanti",
+   "sector": "Materials",
+   "country": "South Africa",
+   "currency": "ZAc",
+   "weight": 0.04
+  },
+  {
+   "symbol": "PEG",
+   "name": "Public Service Enterprise Group",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "VMC",
+   "name": "Vulcan Materials",
+   "sector": "Materials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "WEC",
+   "name": "WEC Energy Group",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "MLM",
+   "name": "Martin Marietta Materials",
+   "sector": "Materials",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "VALE3.SA",
+   "name": "Cia Vale Do Rio Doce SH",
+   "sector": "Materials",
+   "country": "Brazil",
+   "currency": "BRL",
+   "weight": 0.04
+  },
+  {
+   "symbol": "IRM",
+   "name": "Iron Mountain",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "EXR",
+   "name": "Extra Space Storage Reit",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "9432.T",
+   "name": "NTT",
+   "sector": "Communication",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.04
+  },
+  {
+   "symbol": "FOXA",
+   "name": "Fox",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.04
+  },
+  {
+   "symbol": "TTWO",
+   "name": "Take Two Interactive Software",
+   "sector": "Communication",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.03
+  },
+  {
+   "symbol": "PCG",
+   "name": "PG&E",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.03
+  },
+  {
+   "symbol": "AEE",
+   "name": "Ameren",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.03
+  },
+  {
+   "symbol": "ORA.PA",
+   "name": "Orange",
+   "sector": "Communication",
+   "country": "France",
+   "currency": "EUR",
+   "weight": 0.03
+  },
+  {
+   "symbol": "VOD.L",
+   "name": "Vodafone Group",
+   "sector": "Communication",
+   "country": "United Kingdom",
+   "currency": "GBp",
+   "weight": 0.03
+  },
+  {
+   "symbol": "AWK",
+   "name": "American Water Works",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.03
+  },
+  {
+   "symbol": "DTE",
+   "name": "DTE Energy",
+   "sector": "Utilities",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.03
+  },
+  {
+   "symbol": "8802.T",
+   "name": "Mitsubishi Estate",
+   "sector": "Real Estate",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.03
+  },
+  {
+   "symbol": "VICI",
+   "name": "VICI Pptys",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.03
+  },
+  {
+   "symbol": "EMAAR.AE",
+   "name": "EMAAR Properties",
+   "sector": "Real Estate",
+   "country": "United Arab Emirates",
+   "currency": "AED",
+   "weight": 0.03
+  },
+  {
+   "symbol": "8801.T",
+   "name": "Mitsui Fudosan",
+   "sector": "Real Estate",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.03
+  },
+  {
+   "symbol": "SBAC",
+   "name": "Sba Communications Reit Corp Class",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.02
+  },
+  {
+   "symbol": "ESS",
+   "name": "Essex Property Trust Reit",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.02
+  },
+  {
+   "symbol": "0016.HK",
+   "name": "Sun Hung Kai Properties",
+   "sector": "Real Estate",
+   "country": "Hong Kong",
+   "currency": "HKD",
+   "weight": 0.02
+  },
+  {
+   "symbol": "KIM",
+   "name": "Kimco Realty Reit",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.02
+  },
+  {
+   "symbol": "INVH",
+   "name": "Invitation Homes",
+   "sector": "Real Estate",
+   "country": "United States",
+   "currency": "USD",
+   "weight": 0.02
+  },
+  {
+   "symbol": "1925.T",
+   "name": "Daiwa House Industry",
+   "sector": "Real Estate",
+   "country": "Japan",
+   "currency": "JPY",
+   "weight": 0.02
+  }
+ ],
+ "unmapped": []
+}

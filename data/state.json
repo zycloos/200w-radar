@@ -1,0 +1,1656 @@
+{
+ "tickers": {
+  "AAPL": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MSFT": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "NVDA": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "GOOGL": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AMZN": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AVGO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "META": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "2330.TW": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "TSLA": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "LLY": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BRK-B": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "JPM": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MU": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AMD": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "V": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "005930.KS": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "XOM": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "JNJ": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MA": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "WMT": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ASML.AS": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CSCO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ABBV": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "000660.KS": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "COST": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PLTR": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PANW": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PG": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CVX": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "KO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "GE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MRK": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ROP.SW": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "HD": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "UNH": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "BAC": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PM": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "RTX": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SHEL.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "NOVN.SW": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "0700.HK": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "TMO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CAT": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "IBM": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "TXN": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "INTC": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AZN.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CRWD": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "NFLX": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "NESN.SW": {
+   "zone": "touch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AMGN": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "RY.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ANET": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "HSBA.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "WFC": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "GS": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AMAT": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "LIN": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "DIS": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "LRCX": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "VZ": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SHOP.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ORCL": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "7203.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "GILD": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MCD": {
+   "zone": "touch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "8306.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SIE.DE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MS": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ALV.DE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BHP.AX": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "APH": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SAP.DE": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PEP": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "WELL": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ABT": {
+   "zone": "touch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "KLAC": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "C": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "9988.HK": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "TD.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CBA.AX": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "NEE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ADI": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "QCOM": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "UNP": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BLK": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "TTE.PA": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "COP": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SAN.MC": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "6501.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AXP": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "IBE.MC": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "2454.TW": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "TJX": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "RR.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SCHW": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "DE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ISRG": {
+   "zone": "touch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "6758.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PFE": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "DHR": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SPGI": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SU.PA": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ULVR.L": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "UBSG.SW": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PGR": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "8316.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "UCG.MI": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "6098.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "VRTX": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AIR.PA": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BBVA.MC": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "LMT": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MCK": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "NOVO-B.CO": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "ETN": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ADP": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ABBN.SW": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PLD": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "LOW": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "SAF.PA": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AI.PA": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SBUX": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PH": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BA": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "MDT": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BATS.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SAN.PA": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ENR.DE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BP.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "APP": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BKNG": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "RIO.L": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BMY": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "OR.PA": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "NEM": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ENB.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "VLO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MPC": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "REGN": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "DTE.DE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "EQIX": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "UBER": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "PSX": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CFR.SW": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CVS": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SYK": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "DUK": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PWR": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "9984.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "HWM": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "GSK.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CMCSA": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "8058.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "WM": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MC.PA": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "CNQ.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AMT": {
+   "zone": "touch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SPOT": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "WMB": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MAR": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CEG": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AEM.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "TMUS": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "MDLZ": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "ENEL.MI": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SU.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "NG.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "9983.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "HLT": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ECL": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "RCL": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "GM": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "EOG": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ABNB": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SHW": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "RELIANCE.NS": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "ORLY": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "TGT": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CL": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SPG": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "FCX": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "TRP.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SLB": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MELI": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "TRGP": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ITX.MC": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "LNG": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AEP": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ABI.BR": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "DASH": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "NUE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "APD": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "KMI": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "7974.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "DLR": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MNST": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "KMB": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "ROST": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "WPM.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "OKE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "D": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "GLEN.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CPG.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ABX.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BHARTIARTL.NS": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "O": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CRH": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "PSA": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "4063.T": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SRE": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "DGE.L": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "XEL": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "9433.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "VMRK": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "VST": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BKR": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "FNV.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "RBLX": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ENI.MI": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ENGI.PA": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "VTR": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "DVN": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BAS.DE": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ETR": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "EOAN.DE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "9434.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "TSCO.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "EXC": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "KDP": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "GIVN.SW": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "HOLN.SW": {
+   "zone": "touch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ED": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "BN.PA": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AAL.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ATD.TO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "2914.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "RWE.DE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SSE.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "RKT.L": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "2222.SR": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "CBRE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "CCI": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "9999.HK": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "GMG.AX": {
+   "zone": "touch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ANG.JO": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PEG": {
+   "zone": "touch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "VMC": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "WEC": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "MLM": {
+   "zone": "near",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "VALE3.SA": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "IRM": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "EXR": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "9432.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "FOXA": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "TTWO": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "PCG": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "AEE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "ORA.PA": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "VOD.L": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "AWK": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "DTE": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "8802.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "VICI": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "EMAAR.AE": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "8801.T": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "SBAC": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "ESS": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "0016.HK": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "KIM": {
+   "zone": "far",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  },
+  "INVH": {
+   "zone": "below",
+   "since": "2026-12-30",
+   "below": true,
+   "alerts": {}
+  },
+  "1925.T": {
+   "zone": "watch",
+   "since": "2026-12-30",
+   "below": false,
+   "alerts": {}
+  }
+ },
+ "initialized": true,
+ "log": []
+}

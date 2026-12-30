@@ -2,7 +2,7 @@
  "source": "iShares MSCI ACWI ETF",
  "as_of": "2026-12-29",
  "fetched": "2026-12-30",
- "fingerprint": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf/latest-holdings.csv|25|100",
+ "fingerprint": "v2|https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf/latest-holdings.csv|25|100",
  "fallback": false,
  "stocks": [
   {
@@ -39,7 +39,7 @@
   },
   {
    "symbol": "AMZN",
-   "name": "Amazon Com",
+   "name": "Amazon",
    "sector": "Consumer Discretionary",
    "country": "United States",
    "currency": "USD",
@@ -55,7 +55,7 @@
   },
   {
    "symbol": "META",
-   "name": "META Platforms",
+   "name": "Meta Platforms",
    "sector": "Communication",
    "country": "United States",
    "currency": "USD",
@@ -135,7 +135,7 @@
   },
   {
    "symbol": "XOM",
-   "name": "Exxonmobil Holdings",
+   "name": "ExxonMobil",
    "sector": "Energy",
    "country": "United States",
    "currency": "USD",
@@ -167,7 +167,7 @@
   },
   {
    "symbol": "ASML.AS",
-   "name": "ASML Holding",
+   "name": "ASML",
    "sector": "Information Technology",
    "country": "Netherlands",
    "currency": "EUR",
@@ -263,11 +263,11 @@
   },
   {
    "symbol": "ROP.SW",
-   "name": "Roche PS Par",
+   "name": "Roche",
    "sector": "Health Care",
    "country": "Switzerland",
    "currency": "CHF",
-   "weight": 0.34
+   "weight": 0.35
   },
   {
    "symbol": "HD",
@@ -327,7 +327,7 @@
   },
   {
    "symbol": "0700.HK",
-   "name": "Tencent Holdings",
+   "name": "Tencent",
    "sector": "Communication",
    "country": "China",
    "currency": "HKD",
@@ -383,7 +383,7 @@
   },
   {
    "symbol": "CRWD",
-   "name": "Crowdstrike Holdings",
+   "name": "Crowdstrike",
    "sector": "Information Technology",
    "country": "United States",
    "currency": "USD",
@@ -431,7 +431,7 @@
   },
   {
    "symbol": "HSBA.L",
-   "name": "HSBC Holdings",
+   "name": "HSBC",
    "sector": "Financials",
    "country": "United Kingdom",
    "currency": "GBp",
@@ -551,7 +551,7 @@
   },
   {
    "symbol": "SIE.DE",
-   "name": "Siemens N",
+   "name": "Siemens",
    "sector": "Industrials",
    "country": "Germany",
    "currency": "EUR",
@@ -599,7 +599,7 @@
   },
   {
    "symbol": "PEP",
-   "name": "Pepsico",
+   "name": "PepsiCo",
    "sector": "Consumer Staples",
    "country": "United States",
    "currency": "USD",
@@ -639,7 +639,7 @@
   },
   {
    "symbol": "9988.HK",
-   "name": "Alibaba Group Holding",
+   "name": "Alibaba Group",
    "sector": "Consumer Discretionary",
    "country": "China",
    "currency": "HKD",
@@ -663,7 +663,7 @@
   },
   {
    "symbol": "NEE",
-   "name": "Nextera Energy",
+   "name": "NextEra Energy",
    "sector": "Utilities",
    "country": "United States",
    "currency": "USD",
@@ -775,7 +775,7 @@
   },
   {
    "symbol": "RR.L",
-   "name": "Rolls-Royce Holdings",
+   "name": "Rolls-Royce",
    "sector": "Industrials",
    "country": "United Kingdom",
    "currency": "GBp",
@@ -887,7 +887,7 @@
   },
   {
    "symbol": "6098.T",
-   "name": "Recruit Holdings",
+   "name": "Recruit",
    "sector": "Industrials",
    "country": "Japan",
    "currency": "JPY",
@@ -975,7 +975,7 @@
   },
   {
    "symbol": "PLD",
-   "name": "Prologis Reit",
+   "name": "Prologis",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -999,7 +999,7 @@
   },
   {
    "symbol": "AI.PA",
-   "name": "Lair Liquide Societe Anonyme Pour",
+   "name": "L'Air Liquide",
    "sector": "Materials",
    "country": "France",
    "currency": "EUR",
@@ -1055,7 +1055,7 @@
   },
   {
    "symbol": "ENR.DE",
-   "name": "Siemens Energy N",
+   "name": "Siemens Energy",
    "sector": "Industrials",
    "country": "Germany",
    "currency": "EUR",
@@ -1071,7 +1071,7 @@
   },
   {
    "symbol": "APP",
-   "name": "Applovin",
+   "name": "AppLovin",
    "sector": "Communication",
    "country": "United States",
    "currency": "USD",
@@ -1079,7 +1079,7 @@
   },
   {
    "symbol": "BKNG",
-   "name": "Booking Holdings",
+   "name": "Booking",
    "sector": "Consumer Discretionary",
    "country": "United States",
    "currency": "USD",
@@ -1087,7 +1087,7 @@
   },
   {
    "symbol": "RIO.L",
-   "name": "RIO Tinto",
+   "name": "Rio Tinto",
    "sector": "Materials",
    "country": "United Kingdom",
    "currency": "GBp",
@@ -1167,7 +1167,7 @@
   },
   {
    "symbol": "DTE.DE",
-   "name": "Deutsche Telekom N",
+   "name": "Deutsche Telekom",
    "sector": "Communication",
    "country": "Germany",
    "currency": "EUR",
@@ -1175,7 +1175,7 @@
   },
   {
    "symbol": "EQIX",
-   "name": "Equinix Reit",
+   "name": "Equinix",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -1183,7 +1183,7 @@
   },
   {
    "symbol": "UBER",
-   "name": "UBER Technologies",
+   "name": "Uber Technologies",
    "sector": "Industrials",
    "country": "United States",
    "currency": "USD",
@@ -1303,7 +1303,7 @@
   },
   {
    "symbol": "AMT",
-   "name": "American Tower Reit",
+   "name": "American Tower",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -1367,7 +1367,7 @@
   },
   {
    "symbol": "ENEL.MI",
-   "name": "ENEL",
+   "name": "Enel",
    "sector": "Utilities",
    "country": "Italy",
    "currency": "EUR",
@@ -1399,7 +1399,7 @@
   },
   {
    "symbol": "HLT",
-   "name": "Hilton Worldwide Holdings",
+   "name": "Hilton Worldwide",
    "sector": "Consumer Discretionary",
    "country": "United States",
    "currency": "USD",
@@ -1455,7 +1455,7 @@
   },
   {
    "symbol": "RELIANCE.NS",
-   "name": "RELIANCE Industries",
+   "name": "Reliance Industries",
    "sector": "Energy",
    "country": "India",
    "currency": "INR",
@@ -1487,7 +1487,7 @@
   },
   {
    "symbol": "SPG",
-   "name": "Simon Property Group Reit",
+   "name": "Simon Property Group",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -1607,7 +1607,7 @@
   },
   {
    "symbol": "DLR",
-   "name": "Digital Realty Trust Reit",
+   "name": "Digital Realty Trust",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -1695,7 +1695,7 @@
   },
   {
    "symbol": "O",
-   "name": "Realty Income Reit",
+   "name": "Realty Income",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -1711,7 +1711,7 @@
   },
   {
    "symbol": "PSA",
-   "name": "Public Storage Reit",
+   "name": "Public Storage",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -1815,7 +1815,7 @@
   },
   {
    "symbol": "VTR",
-   "name": "Ventas Reit",
+   "name": "Ventas",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -1831,7 +1831,7 @@
   },
   {
    "symbol": "BAS.DE",
-   "name": "Basf N",
+   "name": "Basf",
    "sector": "Materials",
    "country": "Germany",
    "currency": "EUR",
@@ -1847,7 +1847,7 @@
   },
   {
    "symbol": "EOAN.DE",
-   "name": "E On N",
+   "name": "E On",
    "sector": "Utilities",
    "country": "Germany",
    "currency": "EUR",
@@ -1983,7 +1983,7 @@
   },
   {
    "symbol": "CBRE",
-   "name": "CBRE Group",
+   "name": "Cbre Group",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -2039,7 +2039,7 @@
   },
   {
    "symbol": "WEC",
-   "name": "WEC Energy Group",
+   "name": "Wec Energy Group",
    "sector": "Utilities",
    "country": "United States",
    "currency": "USD",
@@ -2071,7 +2071,7 @@
   },
   {
    "symbol": "EXR",
-   "name": "Extra Space Storage Reit",
+   "name": "Extra Space Storage",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -2159,7 +2159,7 @@
   },
   {
    "symbol": "VICI",
-   "name": "VICI Pptys",
+   "name": "Vici Pptys",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -2167,7 +2167,7 @@
   },
   {
    "symbol": "EMAAR.AE",
-   "name": "EMAAR Properties",
+   "name": "Emaar Properties",
    "sector": "Real Estate",
    "country": "United Arab Emirates",
    "currency": "AED",
@@ -2191,7 +2191,7 @@
   },
   {
    "symbol": "ESS",
-   "name": "Essex Property Trust Reit",
+   "name": "Essex Property Trust",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",
@@ -2207,7 +2207,7 @@
   },
   {
    "symbol": "KIM",
-   "name": "Kimco Realty Reit",
+   "name": "Kimco Realty",
    "sector": "Real Estate",
    "country": "United States",
    "currency": "USD",

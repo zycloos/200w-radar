@@ -186,6 +186,7 @@ footer p + p, footer details { margin-top: 8px; }
 footer .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
 footer .legend span { display: inline-flex; align-items: center; gap: 5px; }
 footer li { margin-top: 4px; }
+footer a { color: var(--ink); font-weight: 600; }
 
 @media (min-width: 480px) { .row { grid-template-columns: minmax(0, 1fr) 150px 92px; } }
 @media (prefers-reduced-motion: no-preference) { .rows > li { transition: background-color .6s; } }
@@ -258,6 +259,7 @@ const SVG = "http://www.w3.org/2000/svg";
 const $ = (sel) => document.querySelector(sel);
 
 let DATA = null;
+let BACK = null;        // Rückblick (backtest.json), falls schon berechnet
 let filter = null;      // gewählte Zone oder null
 let query = "";
 let selected = null;    // im Streifen gewähltes Symbol
@@ -406,6 +408,7 @@ function renderFoot() {
     "Die Ampel stellt Zahlen nebeneinander. Sie ist keine Kauf- oder Verkaufsempfehlung.",
   ].filter(Boolean);
   foot.append(...more.map((text) => el("p", { text })));
+  if (BACK) foot.append(el("p", {}, el("a", { href: "backtest.html", text: "Rückblick: Wie lief die Kaufregel am 200W in der Vergangenheit?" })));
   if (DATA.skipped && DATA.skipped.length) {
     foot.append(el("details", {},
       el("summary", { text: `${DATA.skipped.length} Titel ohne Auswertung` }),
@@ -677,6 +680,15 @@ function detailEl(s) {
       ["12 Monate, gegen alle Aktien hier", versus(s.r12, s.rm12)],
     ]));
   }
+  const past = BACK && !BACK.demo && BACK.by_stock && BACK.by_stock[s.s];
+  if (past) {
+    box.append(el("h3", { text: `Frühere Ausflüge unter den 200W (${nf1.format(past.years)} Jahre)` }), factsEl([
+      ["Tiefster Stand unter dem 200W", pct(Math.min(past.deep, 0))],
+      ["Längste Phase darunter", past.longest >= 78 ? nf1.format(past.longest / 52) + " Jahre" : past.longest + " Wochen"],
+      ["Ankünfte am 200W von oben", String(past.arrivals)],
+      ["Käufe nach der Regel", String(past.buys.length)],
+    ]));
+  }
   if (s.f) {
     const f = s.f, x = (v, unit = "") => v == null ? "–" : nf1.format(v) + unit;
     box.append(el("h3", { text: "Bewertung und Geschäft" }), factsEl([
@@ -821,6 +833,11 @@ document.addEventListener("click", (e) => {
   if (selected && !path.includes($("#strip")) && !path.includes($("#callout"))) { selected = null; renderStrip(); }
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+// Der Rückblick ist optional: fehlt die Datei, bleibt alles wie es ist.
+fetch("backtest.json?t=" + Date.now(), { cache: "no-store" })
+  .then((res) => res.ok ? res.json() : null)
+  .then((data) => { if (data) { BACK = data; if (DATA) renderFoot(); } })
+  .catch(() => {});
 let resizeTimer = null;
 addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => DATA && renderStrip(), 120); });
 load();

@@ -1,0 +1,38 @@
+name: 200W-Rückblick
+
+on:
+  schedule:
+    - cron: "20 3 1 * *"     # am 1. jedes Monats, 03:20 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["radar/backtest.py", ".github/workflows/backtest.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar              # nie gleichzeitig mit dem Kurs-Check, damit sich die Commits nicht stören
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Rückblick rechnen
+        run: python -m radar.backtest
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "200w-radar"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/backtest.json data/
+          git diff --cached --quiet || git commit -m "Rückblick $(date -u +%F)"
+          git pull --rebase origin main
+          git push

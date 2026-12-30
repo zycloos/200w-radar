@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>200W-Radar: Rückblick</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1217" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f2f4f7; --card: #ffffff; --ink: #10161c; --ink-2: #5b6672; --hair: #e6e9ed; --axis: #b6bec7;
+  --bar: #257de0; --tint: rgba(16, 22, 28, .05);
+  --shadow: 0 1px 2px rgba(16, 22, 28, .05), 0 6px 20px rgba(16, 22, 28, .04);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1217; --card: #171e26; --ink: #eaeff3; --ink-2: #98a4b0; --hair: #27313b; --axis: #4b5966;
+          --bar: #338ced; --tint: rgba(234, 239, 243, .07); --shadow: none; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+main { max-width: 600px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 14px calc(44px + env(safe-area-inset-bottom)); }
+h1, h2, p, ul, table { margin: 0; padding: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+.back { display: inline-block; padding: 4px; font-size: 15px; color: var(--ink-2); }
+h1 { margin: 6px 4px 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; }
+.lede { margin: 6px 4px 0; font-size: 14px; color: var(--ink-2); }
+.card { margin-top: 16px; padding: 16px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+h2 { font-size: 18px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+.card p { margin-top: 8px; }
+.sub { font-size: 13.5px; color: var(--ink-2); }
+.big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.big div { padding: 10px; border-radius: 12px; background: var(--tint); }
+.big b { display: block; font-size: 22px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.big span { font-size: 12.5px; color: var(--ink-2); }
+svg { display: block; margin-top: 12px; }
+svg text { font: 12px system-ui, -apple-system, sans-serif; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+svg .val { fill: var(--ink); font-weight: 600; }
+table { width: 100%; margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 0; text-align: right; border-top: 1px solid var(--hair); font-size: 15px; }
+th { font-size: 12.5px; font-weight: 500; color: var(--ink-2); border-top: 0; padding-left: 8px; }
+th:first-child, td:first-child { text-align: left; }
+ul { margin-top: 8px; padding-left: 18px; }
+li { margin-top: 6px; font-size: 14.5px; }
+.notice { border-left: 4px solid var(--ink); }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">Zurück zum Radar</a>
+  <h1>Rückblick auf die Kaufregel</h1>
+  <p class="lede" id="lede">Daten werden geladen …</p>
+
+  <div id="body" hidden>
+    <p class="card notice" id="demo" hidden>Beispieldaten: Diese Zahlen stammen aus erfundenen Kursen und sagen nichts über echte Aktien.</p>
+
+    <section class="card">
+      <h2>Die geprüfte Regel</h2>
+      <ul>
+        <li>Kauf, wenn eine Aktie von oben am 200-Wochen-Durchschnitt ankommt, nachdem sie mindestens <span id="calm"></span> Wochen darüber lag. Kaufkurs ist der Wochenschluss.</li>
+        <li>Kein Nachkauf, solange sie kein neues Hoch über dem alten erreicht hat. Erst die nächste Ankunft nach einem neuen Hoch ist wieder ein Kauf.</li>
+      </ul>
+      <div class="big" id="big"></div>
+    </section>
+
+    <section class="card">
+      <h2>Wie tief ging es nach dem Kauf noch?</h2>
+      <p class="sub">Tiefster Wochenschluss in den zwei Jahren nach dem Kauf, gemessen am Kaufkurs.</p>
+      <p id="trough-text"></p>
+      <svg id="hist" role="img"></svg>
+    </section>
+
+    <section class="card">
+      <h2>Was kam danach heraus?</h2>
+      <p class="sub">Kursveränderung ab Kauf. Zum Vergleich: dieselben Aktien, wenn man in irgendeiner beliebigen Woche gekauft hätte.</p>
+      <table id="returns"></table>
+      <p id="returns-text"></p>
+    </section>
+
+    <section class="card">
+      <h2>Kam das neue Hoch?</h2>
+      <p id="high-text"></p>
+    </section>
+
+    <section class="card">
+      <h2>Was dieser Rückblick nicht zeigt</h2>
+      <ul>
+        <li>Die Aktienliste ist die heutige. Firmen, die abgestürzt oder vom Markt verschwunden sind, fehlen darin. Das lässt die Vergangenheit besser aussehen, als sie für einen damaligen Anleger war.</li>
+        <li>Die Ampel gab es früher nicht. Geprüft ist nur das Kurssignal, nicht „Signal plus gute Ampel“.</li>
+        <li>Dividenden, Steuern und Gebühren sind nicht eingerechnet.</li>
+        <li>Was früher galt, muss künftig nicht gelten. Der Rückblick ist keine Anlageberatung.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const SVG = "http://www.w3.org/2000/svg";
+const nf1 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nf0 = new Intl.NumberFormat("de-DE");
+const pct = (v, sign = true) => v == null ? "–" : (sign ? (v > 0 ? "+" : v < 0 ? "−" : "±") : (v < 0 ? "−" : "")) + nf1.format(Math.abs(v)) + "\u00a0%";
+const dmy = (iso) => { const [y, m, d] = iso.slice(0, 10).split("-"); return `${d}.${m}.${y}`; };
+function el(tag, text, ...kids) { const n = document.createElement(tag); if (text != null) n.textContent = text; n.append(...kids); return n; }
+function svg(tag, attrs, text) { const n = document.createElementNS(SVG, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; return n; }
+const years = (weeks) => weeks < 78 ? `${weeks} Wochen` : `${nf1.format(weeks / 52)} Jahre`;
+
+function render(d) {
+  $("#lede").textContent = `${nf0.format(d.stocks)} Aktien aus ${d.source}, Kurse ab frühestens ${d.first.slice(0, 4)}, im Mittel ${nf1.format(d.years)} Jahre je Aktie. Stand ${dmy(d.generated)}.`;
+  $("#body").hidden = false;            // zuerst einblenden, sonst hat das Diagramm keine Breite
+  $("#demo").hidden = !d.demo;
+  $("#calm").textContent = d.calm;
+  const t = d.trough, h = d.new_high;
+  $("#big").replaceChildren(...[
+    [nf0.format(d.entries), "Käufe nach der Regel"],
+    [nf1.format(d.per_stock), "Käufe je Aktie"],
+    [nf0.format(d.ignored), "Berührungen ohne Kauf"],
+  ].map(([value, label]) => el("div", null, el("b", value), el("span", label))));
+
+  $("#trough-text").textContent =
+    `In der Hälfte der ${nf0.format(t.n)} Fälle fiel die Aktie nach dem Kauf noch um ${nf1.format(Math.abs(t.median))} % oder mehr. ` +
+    `In ${t.share20} % der Fälle waren es 20 % oder mehr, in ${t.share30} % der Fälle 30 % oder mehr. ` +
+    `Der Tiefpunkt kam typischerweise ${years(t.weeks)} nach dem Kauf.`;
+
+  // Balken: wie viele Käufe fielen danach noch wie tief
+  const host = $("#hist"), W = Math.max(Math.min(host.parentNode.clientWidth - 32, 568), 220), ROW = 30, L = 78, R = 44;
+  const H = ROW * t.hist.length + 4, max = Math.max(...t.hist, 1);
+  host.setAttribute("viewBox", `0 0 ${W} ${H}`); host.setAttribute("width", W); host.setAttribute("height", H);
+  host.setAttribute("aria-label", "Verteilung: wie tief die Aktien nach dem Kauf noch fielen. " + t.bins.map((b, i) => `${b}: ${t.hist[i]} Käufe`).join(", "));
+  t.hist.forEach((count, i) => {
+    const y = i * ROW + 6, w = Math.max((W - L - R) * count / max, count ? 2 : 0);
+    host.append(svg("text", { x: 0, y: y + 13 }, t.bins[i]),
+      svg("rect", { x: L, y, width: w, height: 18, rx: 4, fill: "var(--bar)" }),
+      svg("text", { x: L + w + 6, y: y + 13, class: "val" }, `${Math.round(count / t.n * 100)}\u00a0%`));
+  });
+  host.append(svg("line", { x1: L, x2: L, y1: 2, y2: H - 2, stroke: "var(--axis)" }));
+
+  const table = $("#returns");
+  table.replaceChildren(el("tr", null, el("th", "nach"), el("th", "Regel"), el("th", "im Plus"), el("th", "beliebig"), el("th", "im Plus")));
+  for (const [key, label] of [["1", "1 Jahr"], ["3", "3 Jahren"], ["5", "5 Jahren"]]) {
+    const r = d.returns[key];
+    table.append(el("tr", null, el("td", label), el("td", pct(r.median)), el("td", r.positive == null ? "–" : r.positive + "\u00a0%"),
+      el("td", pct(r.base_median)), el("td", r.base_positive == null ? "–" : r.base_positive + "\u00a0%")));
+  }
+  const r3 = d.returns["3"];
+  const diff = r3.median == null || r3.base_median == null ? null : r3.median - r3.base_median;
+  $("#returns-text").textContent = "Die Werte sind Mediane: die Hälfte der Fälle lag darüber, die Hälfte darunter. " + (diff == null ? "" :
+    Math.abs(diff) < 3 ? "Nach drei Jahren lag die Regel etwa gleichauf mit einem Kauf in einer beliebigen Woche."
+    : diff > 0 ? `Nach drei Jahren lag die Regel ${nf1.format(diff)} Punkte vor einem Kauf in einer beliebigen Woche.`
+    : `Nach drei Jahren lag die Regel ${nf1.format(-diff)} Punkte hinter einem Kauf in einer beliebigen Woche.`);
+
+  $("#high-text").textContent = h.share == null ? "Dafür reichen die Daten nicht." :
+    `Von ${nf0.format(h.n)} Käufen, die mindestens fünf Jahre zurückliegen oder schon aufgelöst sind, erreichten ${h.share} % später ein neues Hoch über dem alten` +
+    (h.weeks ? `, im Mittel nach ${years(h.weeks)}. ` : ". ") +
+    `Bei den übrigen blieb es beim einen Kauf.`;
+}
+
+fetch("backtest.json?t=" + Date.now(), { cache: "no-store" })
+  .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
+  .then(render)
+  .catch(() => { $("#lede").textContent = "Der Rückblick wurde noch nicht berechnet. Starte im Actions-Tab den Workflow „200W-Rückblick“ und lade die Seite danach neu."; });
+</script>
+</body>
+</html>

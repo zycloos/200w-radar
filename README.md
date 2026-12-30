@@ -30,6 +30,12 @@ Zu jeder Aktie zeigt das Dashboard drei Zeichen (Kreis = grün, Dreieck = gelb, 
 | Geschäft | Ist das Geschäft intakt? | Umsatz und Gewinn gegen Vorjahresquartal, Nettomarge; Schulden über 4× EBITDA stufen herab |
 | Umfeld | Fällt die Aktie allein oder mit ihrer Branche? | Kurs über 6 Monate gegen den Median der Branche: mehr als 5 Punkte schwächer gelb, mehr als 15 rot |
 
+Drei Branchen haben eigene Regeln, weil KGV und Schulden zu EBITDA dort in die Irre führen:
+
+- **Immobilien:** Bewertung über Kurs zu Buchwert gegen den Branchenschnitt; Geschäft über Schulden im Verhältnis zum Eigenkapital (unter 80 % grün, über 150 % rot). Umsatz- und Gewinnsprünge zählen nicht, weil sie oft aus Neubewertungen stammen.
+- **Finanzen:** Bewertung über Kurs zu Buchwert; Geschäft über die Eigenkapitalrendite (ab 12 % grün, unter 8 % rot).
+- **Versorger:** Schuldengrenze 6× statt 4× EBITDA; eine Ausschüttung über 100 % des Gewinns stuft herab.
+
 In der Detailansicht stehen dazu die Zahlen: Abstand zum 52-Wochen- und 10-Jahres-Hoch, 6 und 12 Monate gegen Branche und Gesamtliste, KGV, Free-Cashflow-Rendite, Dividendenrendite, Wachstum, Marge, Verschuldung.
 
 Kurse und Vergleiche werden bei jedem Lauf neu berechnet. Bewertungs- und Geschäftszahlen lädt der erste Lauf des Tages von Yahoo und speichert sie in `data/fundamentals.json`; schlägt der Abruf fehl, bleiben die alten Werte stehen. Abschalten: `fundamentals = false` in `config.toml`. Die Regeln der Ampel stehen in `radar/rating.py`.

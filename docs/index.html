@@ -689,7 +689,7 @@ function detailEl(s) {
   // 1. Ampel: drei Kacheln mit je einem Wort
   if (s.amp) box.append(el("div", { class: "amp3" }, AMPEL.map(([k, name]) => el("div", { class: "amp-cell", title: s.amp[k][1] },
     light(s.amp[k][0], 16),
-    el("div", { class: "t", text: VERDICT[k][s.amp[k][0]] || "keine Angabe" }),
+    el("div", { class: "t", text: s.amp[k][2] || VERDICT[k][s.amp[k][0]] || "keine Angabe" }),
     el("div", { class: "x", text: name })))));
 
   // 2. Chart
@@ -750,6 +750,8 @@ function detailEl(s) {
       ["Gewinn gegen Vorjahresquartal", f.eg == null ? "–" : pct(f.eg)],
       ["Nettomarge", x(f.mg, "\u00a0%")],
       ["Schulden zu EBITDA", x(f.debt, "×")],
+      ["Kurs zu Buchwert", x(f.pb)],
+      ["Eigenkapitalrendite", x(f.roe, "\u00a0%")],
     ]));
   }
   box.append(more);

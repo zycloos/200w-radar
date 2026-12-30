@@ -35,13 +35,13 @@ def test_extract_handles_units_currency_and_garbage():
             "revenueGrowth": 0.084, "earningsGrowth": -0.2, "profitMargins": 0.25,
             "totalDebt": 300.0, "ebitda": 100.0}
     assert fundamentals.extract(info) == {"pe": 18.5, "pet": 22.0, "fcf": 5.0, "div": 3.1, "rg": 8.4,
-                                          "eg": -20.0, "mg": 25.0, "debt": 3.0}
+                                          "eg": -20.0, "mg": 25.0, "debt": 3.0, "pb": None, "roe": None, "de": None, "payout": None}
     # andere Bilanzwährung -> keine Cashflow-Rendite; Unsinn und fehlende Werte -> None
     odd = fundamentals.extract({"forwardPE": "n/a", "trailingPE": float("nan"), "marketCap": 5,
                                 "freeCashflow": 1, "currency": "GBp", "financialCurrency": "USD",
                                 "ebitda": -3, "totalDebt": 10, "profitMargins": None})
     assert odd == {"pe": None, "pet": None, "fcf": None, "div": None, "rg": None, "eg": None,
-                   "mg": None, "debt": None}
+                   "mg": None, "debt": None, "pb": None, "roe": None, "de": None, "payout": None}
 
 
 @pytest.mark.parametrize("f,sector,code,text", [
@@ -53,7 +53,7 @@ def test_extract_handles_units_currency_and_garbage():
     ({}, 20.0, None, "keine Gewinnschätzung verfügbar"), (None, 20.0, None, "keine Gewinnschätzung verfügbar"),
 ])
 def test_valuation_light(f, sector, code, text):
-    assert rating.valuation(f, sector) == [code, text]
+    assert rating.valuation(f, sector)[:2] == [code, text]
 
 
 @pytest.mark.parametrize("f,code", [
@@ -115,7 +115,7 @@ def test_fundamentals_once_per_day_and_keep_old_values(monkeypatch, tmp_path):
 
     first = fundamentals.load_or_refresh(["OK", "BAD"], date(2026, 12, 30), cfg, logs.append)
     assert first["items"] == {"OK": {"pe": 15.0, "pet": 16.0, "fcf": None, "div": None, "rg": None,
-                                     "eg": None, "mg": None, "debt": None}}
+                                     "eg": None, "mg": None, "debt": None, "pb": None, "roe": None, "de": None, "payout": None}}
     assert first["date"] == "2026-12-30" and "1 von 2" in logs[0]
     n = len(calls)
     assert fundamentals.load_or_refresh(["OK", "BAD"], date(2026, 12, 30), cfg, logs.append) == first
@@ -130,3 +130,21 @@ def test_no_minus_zero_in_texts():
     assert rating.de(-0.04, 0, sign=True) == "±0" and rating.de(-0.04, 0) == "0"
     assert rating.de(-0.6, 0, sign=True) == "−1" and rating.de(2.44, 1) == "2,4"
     assert "Branche ±0 %" in rating.context({"r6": 3.0, "rs6": 3.2})[1]
+
+
+def test_sector_specific_rules():
+    # Immobilien: Buchwert statt KGV, Verschuldung statt Wachstum (Neubewertungen zählen nicht)
+    re = {"pe": 18.0, "pb": 1.0, "rg": 66.0, "eg": 115.0, "mg": 68.0, "de": 180.0}
+    assert rating.valuation(re, 30.0, "Real Estate", 1.5) == ["g", "Kurs zu Buchwert 1,0, unter Branchenschnitt (1,5)", "günstig"]
+    assert rating.business(re, "Real Estate") == ["r", "Schulden 180 % des Eigenkapitals", "verschuldet"]
+    assert rating.business({"de": 60.0}, "Real Estate")[0] == "g"
+    assert rating.business({"rg": 66.0, "eg": 115.0}, "Real Estate")[0] is None
+    assert rating.valuation({"pe": 18.0}, 30.0, "Real Estate", 1.5)[0] is None
+    # Finanzwerte: Eigenkapitalrendite
+    assert rating.business({"roe": 14.2, "debt": 30.0}, "Financials") == ["g", "Eigenkapitalrendite 14 %", "rentabel"]
+    assert rating.business({"roe": 9.0}, "Financials")[0] == "y" and rating.business({"roe": 3.0}, "Financials")[0] == "r"
+    # Versorger: höhere Schuldengrenze, ungedeckte Dividende stuft herab
+    util = {"rg": 3.0, "eg": 5.0, "mg": 12.0, "debt": 5.5, "payout": 70.0}
+    assert rating.business(util, "Utilities")[0] == "g" and rating.business(util, "Energy")[0] == "y"
+    assert rating.business({**util, "payout": 130.0}, "Utilities")[0] == "y"
+    assert rating.business(util, "Energy")[2] == "gemischt"

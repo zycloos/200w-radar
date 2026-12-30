@@ -49,7 +49,15 @@ def extract(info: dict) -> dict:
         "eg": pct("earningsGrowth"),                             # Gewinn ggü. Vorjahresquartal
         "mg": pct("profitMargins", -500, 100),                   # Nettomarge
         "debt": None if not (ebitda and debt is not None) else round(debt / ebitda, 1),
+        # für Banken, Immobilien, Versorger:
+        "pb": _num(info.get("priceToBook"), 0.01, 500),         # Kurs zu Buchwert
+        "roe": pct("returnOnEquity", -500, 500),                # Eigenkapitalrendite
+        "de": _num(info.get("debtToEquity"), 0, 5000),          # Schulden in % des Eigenkapitals
+        "payout": pct("payoutRatio", 0, 1000),                  # Ausschüttung in % des Gewinns
     }
+    for key in ("pb", "de"):
+        if out[key] is not None:
+            out[key] = round(out[key], 1 if key == "pb" else 0)
     if out["pe"] is not None:
         out["pe"] = round(out["pe"], 1)
     if out["pet"] is not None:
@@ -104,7 +112,9 @@ def fetch(symbols: list[str], cfg: Data, log=print) -> dict[str, dict]:
 def load_or_refresh(symbols: list[str], today: date, cfg: Data, log=print) -> dict:
     """Gibt {"date": ..., "items": {Symbol: Kennzahlen}} zurück; lädt höchstens einmal je Tag neu."""
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {"date": "", "items": {}}
-    if cache.get("tried") == today.isoformat():
+    items = cache.get("items", {})
+    complete = all("pb" in item for item in items.values())      # ältere Dateien kennen neue Felder nicht
+    if cache.get("tried") == today.isoformat() and complete:
         return cache
     try:
         fresh = fetch(symbols, cfg, log)

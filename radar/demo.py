@@ -97,5 +97,7 @@ def fundamentals(stocks: list[dict]) -> dict[str, dict]:
             "fcf": round(float(rng.uniform(0.5, 8)), 1), "div": round(float(rng.uniform(0, 4)), 1),
             "rg": round(float(rng.normal(5, 9)), 1), "eg": round(float(rng.normal(6, 18)), 1),
             "mg": round(float(rng.normal(14, 9)), 1), "debt": round(float(rng.uniform(0.2, 5.5)), 1),
+            "pb": round(float(rng.uniform(0.6, 4)), 1), "roe": round(float(rng.normal(12, 6)), 1),
+            "de": round(float(rng.uniform(20, 220))), "payout": round(float(rng.uniform(30, 120)), 1),
         }
     return out

@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>200W-Radar</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="200W-Radar">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a21" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+/* Farben: Orange = oberhalb und nah am 200W, Blau = darunter ("unter Wasser"),
+   Grau = weit weg. Das Paar ist für Farbfehlsichtige geprüft (hell und dunkel). */
+:root {
+  color-scheme: light dark;
+  --plane: #ffffff;
+  --ink: #14191d;
+  --ink-2: #5d6770;
+  --hair: #e3e7ea;
+  --axis: #b4bcc3;
+  --warm: #f47230;
+  --cool: #257de0;
+  --far: #c3c9ce;
+  --warm-wash: rgba(244, 114, 48, .13);
+  --cool-wash: rgba(37, 125, 224, .10);
+  --tint: rgba(20, 25, 29, .05);
+  --num: "DIN Alternate", "Bahnschrift", "Roboto Condensed", system-ui, sans-serif;
+  --txt: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --plane: #121a21;
+    --ink: #e9eef2;
+    --ink-2: #97a4af;
+    --hair: #25303a;
+    --axis: #4a5865;
+    --warm: #e76624;
+    --cool: #338ced;
+    --far: #46535f;
+    --warm-wash: rgba(231, 102, 36, .18);
+    --cool-wash: rgba(51, 140, 237, .15);
+    --tint: rgba(233, 238, 242, .07);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--ink);
+  font: 16px/1.4 var(--txt);
+}
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+           calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+}
+h1, h2, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cool); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.num { font-family: var(--num); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Kopf */
+.top { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; }
+.top h1 { font: 700 27px/1.1 var(--num); letter-spacing: .01em; }
+.top .stand { font-size: 13px; color: var(--ink-2); text-align: right; }
+.top .lede { grid-column: 1 / -1; margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+.notice {
+  margin-top: 12px; padding: 9px 12px; font-size: 14px;
+  border: 1px solid var(--axis); border-left: 3px solid var(--ink); border-radius: 2px;
+}
+
+/* Zonen: Zahlen und Filter in einem */
+.zones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
+.zones button {
+  padding: 8px 7px 7px; border: 1px solid var(--hair); border-radius: 3px;
+  display: grid; row-gap: 1px;
+}
+.zones button[aria-pressed="true"] { border-color: var(--ink); background: var(--tint); }
+.zones .zc { font: 700 25px/1.05 var(--num); }
+.zones .zl { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.glyph { flex: none; }
+
+/* Abschnitte */
+section { margin-top: 28px; }
+h2 { font: 600 16px/1.3 var(--txt); }
+.sub { margin-top: 2px; font-size: 13px; color: var(--ink-2); }
+
+/* Streifen-Diagramm */
+.strip-wrap { position: relative; margin-top: 10px; }
+#strip { display: block; touch-action: pan-y; cursor: pointer; }
+#strip text { font: 12px var(--txt); fill: var(--ink-2); }
+#strip .tick { font-variant-numeric: tabular-nums; }
+#strip .mid { font: 700 12.5px var(--num); fill: var(--ink); }
+#strip .lab { font-size: 13px; }
+#strip .dot.dim { opacity: .22; }
+#strip .dot.stale { opacity: .5; }
+#strip .hit { fill: transparent; outline: none; pointer-events: none; }
+#strip .hit:focus-visible + .halo, #strip .dot.sel .halo { stroke: var(--ink); }
+#strip .halo { fill: none; stroke: transparent; stroke-width: 1.5; pointer-events: none; }
+.callout {
+  position: absolute; z-index: 2; max-width: 240px;
+  display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: baseline;
+  padding: 6px 10px 7px; border-radius: 3px;
+  background: var(--ink); color: var(--plane);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+}
+.callout .cv { font: 700 17px/1.2 var(--num); }
+.callout .cn { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.callout .cd { grid-column: 1 / -1; font-size: 12px; opacity: .75; }
+
+/* Letzte Wechsel */
+.log ul { margin-top: 8px; border-top: 1px solid var(--hair); }
+.log li button {
+  width: 100%; display: grid; grid-template-columns: 46px 1fr auto; column-gap: 8px; align-items: baseline;
+  padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 14px;
+}
+.log .when { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.log .fig { font: 700 15px var(--num); }
+.log details summary, #far > summary {
+  padding: 10px 0; font-size: 14px; color: var(--ink-2); cursor: pointer;
+}
+
+/* Liste */
+.list-head { display: flex; align-items: center; gap: 12px; }
+.list-head h2 { flex: 1; }
+#q {
+  width: 44%; min-width: 0; height: 34px; padding: 0 10px; font: 15px var(--txt);
+  color: var(--ink); background: transparent; border: 1px solid var(--axis); border-radius: 3px;
+  -webkit-appearance: none; appearance: none;
+}
+#q::placeholder { color: var(--ink-2); }
+.rows { margin-top: 10px; border-top: 1px solid var(--hair); }
+.rows > li { border-bottom: 1px solid var(--hair); }
+.rows > li.flash { background: var(--tint); }
+.row {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 100px 84px;
+  column-gap: 10px; align-items: center; padding: 10px 0; min-height: 56px;
+}
+.row.plain { grid-template-columns: minmax(0, 1fr) 84px; }
+.row .nm { font-weight: 600; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+.row .meta { display: flex; gap: 8px; margin-top: 1px; font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+.row .meta .sc { overflow: hidden; text-overflow: ellipsis; }
+.row .spark { display: block; }
+.row .fg { text-align: right; }
+.row .fg .v { font: 700 20px/1.15 var(--num); display: block; }
+.row .fg .z { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.empty { padding: 18px 0; color: var(--ink-2); font-size: 14px; }
+
+/* Detail */
+.detail { padding: 2px 0 16px; }
+.readout { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; align-items: baseline; font-size: 13px; color: var(--ink-2); min-height: 22px; }
+.readout b { font: 700 15px var(--num); color: var(--ink); margin-left: 4px; }
+.readout .key { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--ink); vertical-align: middle; margin-right: 5px; }
+.readout .key.avg { border-top: 2px dashed var(--ink-2); }
+.readout .wk { flex-basis: 100%; }
+.chart { display: block; margin-top: 6px; touch-action: pan-y; outline-offset: 4px; }
+.chart text { font: 11px var(--txt); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 8px; margin-top: 12px; }
+.facts dt { font-size: 12.5px; color: var(--ink-2); }
+.facts dd { font-size: 15px; }
+
+/* Fuß */
+footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-2); }
+footer p + p { margin-top: 6px; }
+footer details { margin-top: 6px; }
+footer summary { cursor: pointer; }
+footer li { margin-top: 4px; }
+
+@media (min-width: 480px) {
+  .row { grid-template-columns: minmax(0, 1fr) 150px 92px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rows > li { transition: background-color .6s; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>200W-Radar</h1>
+    <p class="stand" id="stand"></p>
+    <p class="lede" id="lede">Daten werden geladen …</p>
+  </header>
+  <p class="notice" id="notice" hidden></p>
+
+  <div class="zones" id="zones" role="group" aria-label="Nach Zone filtern"></div>
+
+  <section aria-labelledby="h-strip">
+    <h2 id="h-strip">Abstand zum 200-Wochen-Durchschnitt</h2>
+    <p class="sub">Ein Punkt je Aktie, nach Branche. Antippen zeigt den Namen. Rechts: Anzahl mit mehr als 15 % Abstand.</p>
+    <div class="strip-wrap">
+      <svg id="strip" role="group" aria-labelledby="h-strip"></svg>
+      <button class="callout" id="callout" hidden></button>
+    </div>
+  </section>
+
+  <section class="log" id="log" aria-labelledby="h-log" hidden>
+    <h2 id="h-log">Letzte Wechsel</h2>
+    <ul id="log-new"></ul>
+    <details id="log-more" hidden><summary>Ältere anzeigen</summary><ul id="log-old"></ul></details>
+  </section>
+
+  <section aria-labelledby="h-list">
+    <div class="list-head">
+      <h2 id="h-list">In Reichweite</h2>
+      <input type="search" id="q" placeholder="Aktie suchen" aria-label="Aktie suchen" autocomplete="off">
+    </div>
+    <ol class="rows" id="rows"></ol>
+    <details id="far" hidden><summary></summary><ol class="rows" id="rows-far"></ol></details>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+
+<script>
+"use strict";
+
+const ZONES = {
+  touch: { title: "Am 200W", label: "am 200W" },
+  near:  { title: "Nah",      label: "nah" },
+  watch: { title: "Im Blick", label: "im Blick" },
+  below: { title: "Darunter", label: "darunter" },
+  far:   { title: "Weiter weg", label: "weiter weg" },
+};
+const FILTERS = ["touch", "near", "watch", "below"];
+const EVENTS = {
+  touch: "ist am 200W angekommen",
+  break: "ist unter den 200W gefallen",
+  approach: "nähert sich dem 200W",
+  retest: "testet den 200W von unten",
+  reclaim: "ist zurück über dem 200W",
+};
+const SVG = "http://www.w3.org/2000/svg";
+const $ = (sel) => document.querySelector(sel);
+
+let DATA = null;
+let filter = null;      // gewählte Zone oder null
+let query = "";
+let selected = null;    // im Streifen gewähltes Symbol
+let stripDots = [];     // gezeichnete Punkte: {s, cx, cy}
+const rowIndex = new Map();   // Symbol -> <li>
+
+/* ---------- kleine Helfer ---------- */
+
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k === "text") node.textContent = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null) node.append(kid);
+  return node;
+}
+function svg(tag, attrs, ...kids) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null) continue;
+    if (k === "text") node.textContent = v; else node.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null) node.append(kid);
+  return node;
+}
+const nf1 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nfPrice = new Intl.NumberFormat("de-DE", { maximumSignificantDigits: 5 });
+function pct(v, withSign = true) {
+  if (v == null) return "–";
+  const sign = !withSign ? "" : v > 0 ? "+" : v < 0 ? "−" : "±";
+  return sign + nf1.format(Math.abs(v)) + "\u00a0%";
+}
+const price = (v, cur) => v == null ? "–" : nfPrice.format(v) + (cur ? "\u00a0" + cur : "");
+function dmy(iso) { const [y, m, d] = iso.slice(0, 10).split("-"); return `${d}.${m}.${y}`; }
+function monthYear(iso) { return iso.slice(5, 7) + "/" + iso.slice(0, 4); }
+function addDays(iso, days) {
+  const t = new Date(iso + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + days);
+  return t.toISOString().slice(0, 10);
+}
+const sectorName = (s) => (DATA.sectors && DATA.sectors[s]) || s;
+
+/* Zonen-Zeichen: Zielscheibe = am 200W, voller Punkt = nah, Ring = im Blick, blauer Punkt = darunter */
+function glyph(zone, size = 14) {
+  const c = size / 2, g = svg("svg", { class: "glyph", width: size, height: size, viewBox: `0 0 ${size} ${size}`, "aria-hidden": "true" });
+  if (zone === "touch") g.append(svg("circle", { cx: c, cy: c, r: c - 1, fill: "none", stroke: "var(--warm)", "stroke-width": 1.5 }),
+                                 svg("circle", { cx: c, cy: c, r: c - 4, fill: "var(--warm)" }));
+  else if (zone === "near") g.append(svg("circle", { cx: c, cy: c, r: c - 2.5, fill: "var(--warm)" }));
+  else if (zone === "watch") g.append(svg("circle", { cx: c, cy: c, r: c - 3.2, fill: "none", stroke: "var(--warm)", "stroke-width": 2 }));
+  else if (zone === "below") g.append(svg("circle", { cx: c, cy: c, r: c - 2.5, fill: "var(--cool)" }));
+  else g.append(svg("circle", { cx: c, cy: c, r: c - 3.5, fill: "var(--far)" }));
+  return g;
+}
+
+/* ---------- Kopf, Zonen, Fuß ---------- */
+
+function renderHead() {
+  const made = new Date(DATA.generated);
+  $("#stand").textContent = "Stand " + made.toLocaleString("de-DE", {
+    weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " Uhr";
+  const u = DATA.universe, n = DATA.stocks.length;
+  $("#lede").textContent = DATA.demo
+    ? `${n} erfundene Beispiel-Aktien`
+    : `${n} der größten Aktien aus dem ${u.name} (${u.rule})`;
+
+  const notes = [];
+  const ageDays = (Date.now() - made.getTime()) / 864e5;
+  if (DATA.demo) notes.push("Beispieldaten: Alle Firmen und Kurse hier sind erfunden. Nach dem ersten echten Lauf stehen hier deine Aktien.");
+  else if (ageDays > 4) notes.push(`Die Daten sind ${Math.floor(ageDays)} Tage alt. Der tägliche Lauf ist offenbar ausgefallen – schau im Actions-Tab deines Repositories nach.`);
+  if (u.fallback) notes.push("Die ETF-Bestandsliste war nicht ladbar. Angezeigt wird die eingebaute Notfall-Liste mit weniger Aktien.");
+  const stale = DATA.stocks.filter((s) => s.stale).length;
+  if (stale) notes.push(`${stale} Aktien zeigen den Stand eines früheren Laufs, weil ihr Kurs heute nicht abrufbar war.`);
+  const box = $("#notice");
+  box.hidden = !notes.length;
+  box.textContent = notes.join(" ");
+}
+
+function renderZones() {
+  const host = $("#zones");
+  host.replaceChildren(...FILTERS.map((zone) => el("button", {
+    type: "button", "aria-pressed": String(filter === zone),
+    onclick: () => { filter = filter === zone ? null : zone; query = ""; $("#q").value = ""; renderZones(); renderStrip(); renderList(); },
+  },
+    el("span", { class: "zc", text: String(DATA.counts[zone] || 0) }),
+    el("span", { class: "zl" }, glyph(zone, 12), el("span", { text: ZONES[zone].title })),
+  )));
+}
+
+function renderFoot() {
+  const z = DATA.zones, foot = $("#foot");
+  const lines = [
+    `Am 200W: Kurs höchstens ${pct(z.touch, false)} vom ${DATA.weeks}-Wochen-Durchschnitt entfernt oder Wochentief hat ihn berührt. ` +
+    `Nah: bis ${pct(z.near, false)} darüber. Im Blick: bis ${pct(z.watch, false)} darüber. Darunter: mehr als ${pct(z.touch, false)} darunter.`,
+    DATA.demo ? null : `Aktienliste: ${DATA.universe.name}` + (/^\d{4}-\d\d-\d\d$/.test(DATA.universe.as_of || "") ? `, Bestände vom ${dmy(DATA.universe.as_of)}.` : "."),
+    DATA.demo ? null : "Kurse: Yahoo Finance, Wochenschluss bzw. letzter Kurs der laufenden Woche, in Handelswährung. Die Daten können Fehler enthalten.",
+  ].filter(Boolean);
+  foot.replaceChildren(...lines.map((text) => el("p", { text })));
+  if (DATA.skipped && DATA.skipped.length) {
+    foot.append(el("details", {},
+      el("summary", { text: `${DATA.skipped.length} Titel ohne Auswertung` }),
+      el("ul", {}, DATA.skipped.map((s) => el("li", { text: `${s.n} (${s.s}): ${s.why}` })))));
+  }
+}
+
+/* ---------- Streifen-Diagramm ---------- */
+
+function renderStrip() {
+  const host = $("#strip");
+  const W = host.parentNode.clientWidth;
+  if (!W) return;
+  const L = 98, R = 40, TOP = 24, ROW = 26, LO = -10, HI = 15;
+  const known = Object.keys(DATA.sectors || {});
+  const present = [...new Set(DATA.stocks.map((s) => s.sec))];
+  const sectors = known.filter((s) => present.includes(s)).concat(present.filter((s) => !known.includes(s)));
+  const H = TOP + ROW * sectors.length + 4;
+  const x0 = L, x1 = W - R;
+  const X = (d) => x0 + (Math.max(LO, Math.min(HI, d)) - LO) / (HI - LO) * (x1 - x0);
+  const z = DATA.zones;
+
+  host.replaceChildren();
+  host.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  host.setAttribute("width", W);
+  host.setAttribute("height", H);
+
+  // Flächen: links vom 200W "unter Wasser", um den 200W das Band "am 200W"
+  host.append(
+    svg("rect", { x: x0, y: TOP, width: X(-z.touch) - x0, height: H - TOP - 4, fill: "var(--cool-wash)" }),
+    svg("rect", { x: X(-z.touch), y: TOP, width: X(z.touch) - X(-z.touch), height: H - TOP - 4, fill: "var(--warm-wash)" }),
+  );
+  for (const v of [z.near, z.watch, HI]) host.append(svg("line", { x1: X(v), x2: X(v), y1: TOP, y2: H - 4, stroke: "var(--hair)" }));
+  for (const [v, t] of [[-10, "−10"], [-5, "−5"], [5, "+5"], [10, "+10\u00a0%"]])
+    host.append(svg("text", { x: X(v), y: 14, "text-anchor": "middle", class: "tick", text: t }));
+  host.append(svg("text", { x: X(0), y: 14, "text-anchor": "middle", class: "mid", text: "200W" }));
+  host.append(svg("text", { x: W, y: 14, "text-anchor": "end", class: "tick", text: ">\u00a015\u00a0%" }));
+
+  const order = { far: 0, watch: 1, below: 2, near: 3, touch: 4 };
+  const dots = [];
+  sectors.forEach((sector, i) => {
+    const cy = TOP + ROW * i + ROW / 2;
+    host.append(svg("line", { x1: 0, x2: W, y1: TOP + ROW * (i + 1), y2: TOP + ROW * (i + 1), stroke: "var(--hair)" }));
+    host.append(svg("text", { x: 0, y: cy + 4.5, class: "lab", text: sectorName(sector) }));
+    const inRow = DATA.stocks.filter((s) => s.sec === sector);
+    const beyond = inRow.filter((s) => s.d > HI).length;
+    if (beyond) host.append(svg("text", { x: W, y: cy + 4.5, "text-anchor": "end", class: "tick", text: String(beyond) },
+      svg("title", { text: `${beyond} Aktien mehr als 15 % über dem 200W` })));
+    const placed = [];
+    for (const s of inRow.filter((q) => q.d <= HI).sort((a, b) => a.d - b.d)) {
+      const cx = X(s.d);
+      const dy = [0, -7, 7].find((o) => placed.every((p) => Math.hypot(p.x - cx, p.y - o) >= 9.5)) ?? 0;
+      placed.push({ x: cx, y: dy });
+      dots.push({ s, cx, cy: cy + dy });
+    }
+  });
+  host.append(svg("line", { x1: X(0), x2: X(0), y1: TOP - 4, y2: H - 4, stroke: "var(--ink)", "stroke-width": 1.5 }));
+
+  dots.sort((a, b) => order[a.s.z] - order[b.s.z]);
+  for (const { s, cx, cy } of dots) {
+    const g = svg("g", { class: "dot" + (filter && s.z !== filter ? " dim" : "") + (s.stale ? " stale" : "") + (selected === s.s ? " sel" : ""), "data-s": s.s });
+    if (s.z === "touch") g.append(
+      svg("circle", { cx, cy, r: 8, fill: "var(--plane)", stroke: "var(--warm)", "stroke-width": 1.5 }),
+      svg("circle", { cx, cy, r: 4.5, fill: "var(--warm)" }));
+    else if (s.z === "watch") g.append(svg("circle", { cx, cy, r: 4, fill: "var(--plane)", stroke: "var(--warm)", "stroke-width": 2 }));
+    else if (s.z === "far") g.append(svg("circle", { cx, cy, r: 3.5, fill: "var(--far)", stroke: "var(--plane)", "stroke-width": 1.5 }));
+    else g.append(svg("circle", { cx, cy, r: 5.5, fill: s.z === "below" ? "var(--cool)" : "var(--warm)", stroke: "var(--plane)", "stroke-width": 2 }));
+    // unsichtbarer Fokus-Punkt für die Tastatur; mit Finger oder Maus zählt der nächstgelegene Punkt
+    const hit = svg("circle", { class: "hit", cx, cy, r: 9, tabindex: 0, role: "button", "aria-label": `${s.n}, ${pct(s.d)}, ${ZONES[s.z].label}` });
+    hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickDot({ s, cx, cy }); } });
+    g.append(hit, svg("circle", { class: "halo", cx, cy, r: s.z === "touch" ? 11.5 : 8.5 }));
+    host.append(g);
+  }
+  stripDots = dots;
+  if (!selected) hideCallout();
+}
+
+function pickDot(dot) {
+  selected = dot.s.s;
+  renderStrip();
+  showCallout(dot.s, dot.cx, dot.cy);
+}
+// Nächstgelegener Punkt zur Zeigerposition – man muss den Punkt nicht genau treffen.
+function nearestDot(e) {
+  const box = $("#strip").getBoundingClientRect();
+  const x = e.clientX - box.left, y = e.clientY - box.top;
+  let best = null, bestDist = 24;
+  for (const dot of stripDots) {
+    if (filter && dot.s.z !== filter) continue;
+    const dist = Math.hypot(dot.cx - x, dot.cy - y) - (dot.s.z === "far" ? 0 : 3);   // farbige Punkte gewinnen knapp
+    if (dist < bestDist) { best = dot; bestDist = dist; }
+  }
+  return best;
+}
+
+function showCallout(s, cx, cy) {
+  const box = $("#callout");
+  box.replaceChildren(
+    el("span", { class: "cn", text: s.n }),
+    el("span", { class: "cv", text: pct(s.d) }),
+    el("span", { class: "cd", text: `${ZONES[s.z].label}, in der Liste zeigen` }));
+  box.onclick = () => { hideCallout(); selected = null; renderStrip(); jumpTo(s.s); };
+  box.hidden = false;
+  const wrap = box.parentNode.clientWidth, w = box.offsetWidth, h = box.offsetHeight;
+  box.style.left = Math.max(0, Math.min(wrap - w, cx - w / 2)) + "px";
+  box.style.top = (cy - h - 14 < 0 ? cy + 16 : cy - h - 14) + "px";
+}
+function hideCallout() { $("#callout").hidden = true; }
+
+/* ---------- Letzte Wechsel ---------- */
+
+function renderLog() {
+  const log = DATA.log || [];
+  $("#log").hidden = !log.length;
+  if (!log.length) return;
+  const item = (e) => el("li", {}, el("button", { type: "button", onclick: () => jumpTo(e.symbol) },
+    el("span", { class: "when", text: dmy(e.date).slice(0, 6) }),
+    el("span", {}, el("b", { text: e.name }), " " + (EVENTS[e.event] || e.event)),
+    el("span", { class: "fig", text: pct(e.dist) })));
+  // die wichtigsten fünf des letzten Laufs sofort, alles Weitere aufklappbar
+  const newest = log[0].date;
+  const fresh = log.filter((e) => e.date === newest).slice(0, 5);
+  const rest = log.filter((e) => !fresh.includes(e));
+  $("#log-new").replaceChildren(...fresh.map(item));
+  $("#log-more").hidden = !rest.length;
+  $("#log-more").querySelector("summary").textContent = `${rest.length} weitere anzeigen`;
+  $("#log-old").replaceChildren(...rest.map(item));
+}
+
+/* ---------- Liste ---------- */
+
+function renderList() {
+  rowIndex.clear();
+  const q = query.trim().toLowerCase();
+  const match = (s) => !q || s.n.toLowerCase().includes(q) || s.s.toLowerCase().includes(q);
+  const near = DATA.stocks.filter((s) => s.z !== "far" && (!filter || s.z === filter) && match(s));
+  const far = filter ? [] : DATA.stocks.filter((s) => s.z === "far" && match(s));
+
+  $("#h-list").textContent = q ? "Suchergebnis" : filter ? ZONES[filter].title : "In Reichweite";
+  const rows = $("#rows");
+  rows.replaceChildren(...(q ? near.concat(far) : near).map(rowEl));
+  if (!rows.children.length) {
+    rows.append(el("li", { class: "empty", text: q ? "Keine Aktie passt zur Suche."
+      : filter ? `Gerade ist keine Aktie in der Zone „${ZONES[filter].title}“.`
+      : "Gerade ist keine Aktie in Reichweite des 200W." }));
+  }
+  const farBox = $("#far");
+  farBox.hidden = Boolean(q) || !far.length;
+  if (!farBox.hidden) {
+    farBox.querySelector("summary").textContent = `${far.length} Aktien weiter weg`;
+    $("#rows-far").replaceChildren(...far.map(rowEl));
+  }
+}
+
+function rowEl(s) {
+  const hasChart = Boolean(s.ch);
+  const head = el("button", { type: "button", class: "row" + (hasChart ? "" : " plain"), "aria-expanded": "false" },
+    el("span", {},
+      el("span", { class: "nm", text: s.n }),
+      el("span", { class: "meta" }, el("span", { text: s.s }), el("span", { class: "sc", text: sectorName(s.sec) }))),
+    hasChart ? sparkline(s) : null,
+    el("span", { class: "fg" },
+      el("span", { class: "v", text: pct(s.d) }),
+      el("span", { class: "z" }, glyph(s.z, 12), el("span", { text: ZONES[s.z].label }))));
+  const li = el("li", {}, head);
+  let detail = null;
+  head.addEventListener("click", () => {
+    const open = head.getAttribute("aria-expanded") !== "true";
+    head.setAttribute("aria-expanded", String(open));
+    if (open && !detail) { detail = detailEl(s); li.append(detail); }
+    if (detail) detail.hidden = !open;
+  });
+  rowIndex.set(s.s, li);
+  return li;
+}
+
+function jumpTo(symbol) {
+  const stock = DATA.stocks.find((s) => s.s === symbol);
+  if (!stock) return;
+  if (filter || query) { filter = null; query = ""; $("#q").value = ""; renderZones(); renderStrip(); renderList(); }
+  if (stock.z === "far") $("#far").open = true;
+  const li = rowIndex.get(symbol);
+  if (!li) return;
+  const head = li.querySelector(".row");
+  if (head.getAttribute("aria-expanded") !== "true") head.click();
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  li.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+  li.classList.add("flash");
+  setTimeout(() => li.classList.remove("flash"), 1400);
+}
+
+/* ---------- Charts: Kurs gegen 200W ---------- */
+
+// Geometrie für beide Charts: Kurslinie, 200W-Linie und die Fläche dazwischen.
+function geometry(s, w, h, pad) {
+  const c = s.ch.c, m = s.ch.m, n = c.length;
+  const all = c.concat(m.filter((v) => v != null));
+  let lo = Math.min(...all), hi = Math.max(...all);
+  const span = hi - lo || hi || 1;
+  lo -= span * 0.06; hi += span * 0.06;
+  const X = (i) => pad.l + i / (n - 1) * (w - pad.l - pad.r);
+  const Y = (v) => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b);
+  const line = (arr, from = 0) => arr.slice(from).map((v, i) => `${i ? "L" : "M"}${X(i + from).toFixed(1)} ${Y(v).toFixed(1)}`).join("");
+  const first = m.findIndex((v) => v != null);
+  const back = m.slice(first).map((v, i) => `L${X(i + first).toFixed(1)} ${Y(v).toFixed(1)}`).reverse().join("");
+  return { n, lo, hi, X, Y, first, pricePath: line(c), avgPath: first < 0 ? "" : line(m, first),
+           gapPath: first < 0 ? "" : line(c, first) + back + "Z" };
+}
+
+let clipId = 0;
+function gapWash(g, w, h) {
+  // Die Fläche zwischen Kurs und 200W: orange, wo der Kurs darüber liegt, blau, wo er darunter liegt.
+  if (!g.gapPath) return [];
+  const a = "c" + (++clipId), b = "c" + (++clipId);
+  const lastX = g.X(g.n - 1).toFixed(1), firstX = g.X(g.first).toFixed(1);
+  const above = g.avgPath + `L${lastX} 0L${firstX} 0Z`, below = g.avgPath + `L${lastX} ${h}L${firstX} ${h}Z`;
+  return [
+    svg("clipPath", { id: a }, svg("path", { d: above })),
+    svg("clipPath", { id: b }, svg("path", { d: below })),
+    svg("path", { d: g.gapPath, fill: "var(--warm-wash)", "clip-path": `url(#${a})` }),
+    svg("path", { d: g.gapPath, fill: "var(--cool-wash)", "clip-path": `url(#${b})` }),
+  ];
+}
+const zoneColor = (zone) => zone === "below" ? "var(--cool)" : zone === "far" ? "var(--far)" : "var(--warm)";
+
+function sparkline(s) {
+  const w = 100, h = 34, g = geometry(s, w, h, { l: 1, r: 6, t: 5, b: 5 });
+  const node = svg("svg", { class: "spark", viewBox: `0 0 ${w} ${h}`, width: "100%", height: h, preserveAspectRatio: "none", "aria-hidden": "true" });
+  node.append(...gapWash(g, w, h),
+    svg("path", { d: g.avgPath, fill: "none", stroke: "var(--ink-2)", "stroke-width": 1.2, "stroke-dasharray": "3 2.5", "vector-effect": "non-scaling-stroke" }),
+    svg("path", { d: g.pricePath, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6, "stroke-linejoin": "round", "stroke-linecap": "round", "vector-effect": "non-scaling-stroke" }));
+  return node;
+}
+
+function detailEl(s) {
+  const box = el("div", { class: "detail" });
+  if (s.ch) box.append(...bigChart(s));
+  const delta = s.d4 == null ? null : s.d - s.d4;
+  const facts = [
+    ["Kurs", price(s.p, s.cur)],
+    [`${DATA.weeks}-Wochen-Durchschnitt`, price(s.m, s.cur)],
+    ["Abstand vor 4 Wochen", s.d4 == null ? "–" : `${pct(s.d4)} (${Math.abs(delta) < 0.05 ? "unverändert" : nf1.format(Math.abs(delta)) + " Punkte " + (Math.abs(s.d) < Math.abs(s.d4) ? "näher" : "weiter weg")})`],
+    ["Durchschnitt in 13 Wochen", s.sl == null ? "–" : `${pct(s.sl)} (${s.sl > 0.1 ? "steigt" : s.sl < -0.1 ? "fällt" : "flach"})`],
+    ["Zuletzt am oder unter dem 200W", lastContact(s)],
+    [`In der Zone „${ZONES[s.z].title}“ seit`, dmy(s.since)],
+  ];
+  if (s.stale) facts.push(["Hinweis", "Stand eines früheren Laufs"]);
+  box.append(el("dl", { class: "facts" }, facts.map(([k, v]) => el("div", {}, el("dt", { text: k }), el("dd", { text: v })))));
+  return box;
+}
+
+function lastContact(s) {
+  const years = Math.floor(s.lb / 52);
+  const before = s.lc ? monthYear(s.lc) : years >= 1 ? `seit über ${years} Jahren nicht` : "nicht im Datenzeitraum";
+  return s.t ? `jetzt, davor ${before}` : before;
+}
+
+function bigChart(s) {
+  const wrapW = Math.min($("#rows").clientWidth || 358, 560);
+  const w = wrapW, h = 190, pad = { l: 40, r: 10, t: 10, b: 22 };
+  const g = geometry(s, w, h, pad), c = s.ch.c, m = s.ch.m, last = g.n - 1;
+  const weekOf = (i) => addDays(s.wk, -7 * (last - i));
+
+  const readout = el("p", { class: "readout", "aria-live": "off" });
+  function show(i) {
+    const d = m[i] == null ? null : (c[i] / m[i] - 1) * 100;
+    readout.replaceChildren(
+      el("span", {}, el("span", { class: "key" }), "Kurs", el("b", { text: price(c[i]) })),
+      el("span", {}, el("span", { class: "key avg" }), "200W", el("b", { text: m[i] == null ? "–" : price(m[i]) })),
+      el("span", {}, "Abstand", el("b", { text: pct(d) })),
+      el("span", { class: "wk", text: i === last ? `Woche bis ${dmy(weekOf(i))} (aktuell), Kurse in ${s.cur || "Handelswährung"}` : `Woche bis ${dmy(weekOf(i))}` }));
+  }
+
+  const node = svg("svg", { class: "chart", viewBox: `0 0 ${w} ${h}`, width: w, height: h, tabindex: 0, role: "img",
+    "aria-label": `Kurs und 200-Wochen-Durchschnitt von ${s.n} über ${g.n} Wochen. Pfeiltasten wählen eine Woche.` });
+  // waagerechte Hilfslinien mit runden Werten
+  const step = niceStep((g.hi - g.lo) / 3);
+  for (let v = Math.ceil(g.lo / step) * step; v < g.hi; v += step) {
+    node.append(svg("line", { x1: pad.l, x2: w, y1: g.Y(v), y2: g.Y(v), stroke: "var(--hair)" }),
+                svg("text", { x: pad.l - 6, y: g.Y(v) + 4, "text-anchor": "end", text: axisNum(v) }));
+  }
+  // Jahreswechsel auf der Zeitachse
+  for (let i = 1; i <= last; i++) {
+    const y = weekOf(i).slice(0, 4);
+    if (y !== weekOf(i - 1).slice(0, 4)) {
+      node.append(svg("line", { x1: g.X(i), x2: g.X(i), y1: h - pad.b, y2: h - pad.b + 4, stroke: "var(--axis)" }),
+                  svg("text", { x: g.X(i) + 3, y: h - 6, text: y }));
+    }
+  }
+  node.append(svg("line", { x1: pad.l, x2: w, y1: h - pad.b, y2: h - pad.b, stroke: "var(--axis)" }));
+  node.append(...gapWash(g, w, h - pad.b),
+    svg("path", { d: g.avgPath, fill: "none", stroke: "var(--ink-2)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }),
+    svg("path", { d: g.pricePath, fill: "none", stroke: "var(--ink)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+
+  const cross = svg("line", { y1: pad.t, y2: h - pad.b, stroke: "var(--axis)", visibility: "hidden" });
+  const dotAvg = svg("circle", { r: 4, fill: "var(--ink-2)", stroke: "var(--plane)", "stroke-width": 2 });
+  const dotPrice = svg("circle", { r: 4.5, fill: zoneColor(s.z), stroke: "var(--plane)", "stroke-width": 2 });
+  node.append(cross, dotAvg, dotPrice);
+
+  let at = last;
+  function move(i) {
+    at = Math.max(0, Math.min(last, i));
+    const x = g.X(at);
+    cross.setAttribute("x1", x); cross.setAttribute("x2", x);
+    cross.setAttribute("visibility", at === last ? "hidden" : "visible");
+    dotPrice.setAttribute("cx", x); dotPrice.setAttribute("cy", g.Y(c[at]));
+    dotAvg.setAttribute("visibility", at === last || m[at] == null ? "hidden" : "visible");
+    if (m[at] != null) { dotAvg.setAttribute("cx", x); dotAvg.setAttribute("cy", g.Y(m[at])); }
+    show(at);
+  }
+  const fromPointer = (e) => {
+    const r = node.getBoundingClientRect();
+    move(Math.round(((e.clientX - r.left) / r.width * w - pad.l) / (w - pad.l - pad.r) * last));
+  };
+  node.addEventListener("pointerdown", fromPointer);
+  node.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || e.buttons || e.pressure > 0) fromPointer(e); });
+  node.addEventListener("pointerleave", () => move(last));
+  node.addEventListener("keydown", (e) => {
+    const stepBy = { ArrowLeft: -1, ArrowRight: 1, Home: -last, End: last }[e.key];
+    if (stepBy) { e.preventDefault(); move(at + stepBy); }
+  });
+  move(last);
+  return [readout, node];
+}
+
+// Achsenwerte kompakt: 950 / 12.500 / 85 Tsd. / 1,2 Mio.
+function axisNum(v) {
+  const a = Math.abs(v);
+  if (a >= 1e6) return nfPrice.format(v / 1e6) + "\u00a0Mio.";
+  if (a >= 1e5) return nfPrice.format(v / 1e3) + "\u00a0Tsd.";
+  return nfPrice.format(v);
+}
+
+function niceStep(raw) {
+  const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  return [1, 2, 2.5, 5, 10].map((k) => k * pow).find((v) => v >= raw) || raw;
+}
+
+/* ---------- Laden ---------- */
+
+function renderAll() { renderHead(); renderZones(); renderStrip(); renderLog(); renderList(); renderFoot(); }
+
+async function load() {
+  try {
+    const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const next = await res.json();
+    if (DATA && DATA.generated === next.generated) return;
+    DATA = next;
+    selected = null;
+    renderAll();
+  } catch (err) {
+    if (DATA) return;   // alter Stand bleibt stehen
+    $("#lede").textContent = "";
+    const box = $("#notice");
+    box.hidden = false;
+    box.textContent = "Die Daten (data.json) konnten nicht geladen werden. Prüfe, ob der erste Lauf im Actions-Tab schon durch ist, und lade die Seite neu.";
+  }
+}
+
+$("#q").addEventListener("input", (e) => {
+  query = e.target.value;
+  if (query && filter) { filter = null; renderZones(); renderStrip(); }
+  renderList();
+});
+$("#strip").addEventListener("click", (e) => {
+  const dot = nearestDot(e);
+  if (dot) pickDot(dot); else if (selected) { selected = null; renderStrip(); }
+});
+$("#strip").addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse" || selected) return;
+  const dot = nearestDot(e);
+  if (dot) showCallout(dot.s, dot.cx, dot.cy); else hideCallout();
+});
+$("#strip").addEventListener("pointerleave", () => { if (!selected) hideCallout(); });
+document.addEventListener("click", (e) => {
+  // composedPath statt closest(): das angetippte Element kann beim Neuzeichnen schon ersetzt worden sein
+  const path = e.composedPath();
+  if (selected && !path.includes($("#strip")) && !path.includes($("#callout"))) { selected = null; renderStrip(); }
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+let resizeTimer = null;
+addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => DATA && renderStrip(), 120); });
+load();
+</script>
+</body>
+</html>

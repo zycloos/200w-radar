@@ -1,0 +1,83 @@
+symbol,name,sector,country,currency
+AAPL,Apple,Information Technology,United States,USD
+MSFT,Microsoft,Information Technology,United States,USD
+NVDA,Nvidia,Information Technology,United States,USD
+AVGO,Broadcom,Information Technology,United States,USD
+ORCL,Oracle,Information Technology,United States,USD
+2330.TW,Taiwan Semiconductor,Information Technology,Taiwan,TWD
+ASML.AS,ASML Holding,Information Technology,Netherlands,EUR
+SAP.DE,SAP,Information Technology,Germany,EUR
+005930.KS,Samsung Electronics,Information Technology,Korea (South),KRW
+GOOGL,Alphabet,Communication,United States,USD
+META,Meta Platforms,Communication,United States,USD
+NFLX,Netflix,Communication,United States,USD
+DIS,Walt Disney,Communication,United States,USD
+TMUS,T-Mobile US,Communication,United States,USD
+0700.HK,Tencent,Communication,China,HKD
+DTE.DE,Deutsche Telekom,Communication,Germany,EUR
+AMZN,Amazon,Consumer Discretionary,United States,USD
+TSLA,Tesla,Consumer Discretionary,United States,USD
+HD,Home Depot,Consumer Discretionary,United States,USD
+MCD,McDonald's,Consumer Discretionary,United States,USD
+7203.T,Toyota Motor,Consumer Discretionary,Japan,JPY
+MC.PA,LVMH,Consumer Discretionary,France,EUR
+9988.HK,Alibaba,Consumer Discretionary,China,HKD
+WMT,Walmart,Consumer Staples,United States,USD
+COST,Costco,Consumer Staples,United States,USD
+PG,Procter & Gamble,Consumer Staples,United States,USD
+KO,Coca-Cola,Consumer Staples,United States,USD
+PEP,PepsiCo,Consumer Staples,United States,USD
+NESN.SW,Nestlé,Consumer Staples,Switzerland,CHF
+OR.PA,L'Oréal,Consumer Staples,France,EUR
+ULVR.L,Unilever,Consumer Staples,United Kingdom,GBp
+LLY,Eli Lilly,Health Care,United States,USD
+JNJ,Johnson & Johnson,Health Care,United States,USD
+UNH,UnitedHealth,Health Care,United States,USD
+ABBV,AbbVie,Health Care,United States,USD
+MRK,Merck & Co,Health Care,United States,USD
+NOVO-B.CO,Novo Nordisk,Health Care,Denmark,DKK
+ROG.SW,Roche,Health Care,Switzerland,CHF
+NOVN.SW,Novartis,Health Care,Switzerland,CHF
+AZN.L,AstraZeneca,Health Care,United Kingdom,GBp
+BRK-B,Berkshire Hathaway,Financials,United States,USD
+JPM,JPMorgan Chase,Financials,United States,USD
+V,Visa,Financials,United States,USD
+MA,Mastercard,Financials,United States,USD
+BAC,Bank of America,Financials,United States,USD
+HSBA.L,HSBC Holdings,Financials,United Kingdom,GBp
+ALV.DE,Allianz,Financials,Germany,EUR
+RY.TO,Royal Bank of Canada,Financials,Canada,CAD
+CBA.AX,Commonwealth Bank of Australia,Financials,Australia,AUD
+GE,GE Aerospace,Industrials,United States,USD
+CAT,Caterpillar,Industrials,United States,USD
+RTX,RTX,Industrials,United States,USD
+UNP,Union Pacific,Industrials,United States,USD
+HON,Honeywell,Industrials,United States,USD
+SIE.DE,Siemens,Industrials,Germany,EUR
+SU.PA,Schneider Electric,Industrials,France,EUR
+AIR.PA,Airbus,Industrials,France,EUR
+6501.T,Hitachi,Industrials,Japan,JPY
+XOM,Exxon Mobil,Energy,United States,USD
+CVX,Chevron,Energy,United States,USD
+COP,ConocoPhillips,Energy,United States,USD
+SHEL.L,Shell,Energy,United Kingdom,GBp
+TTE.PA,TotalEnergies,Energy,France,EUR
+BP.L,BP,Energy,United Kingdom,GBp
+LIN,Linde,Materials,United States,USD
+SHW,Sherwin-Williams,Materials,United States,USD
+BHP.AX,BHP Group,Materials,Australia,AUD
+RIO.L,Rio Tinto,Materials,United Kingdom,GBp
+AI.PA,Air Liquide,Materials,France,EUR
+BAS.DE,BASF,Materials,Germany,EUR
+NEE,NextEra Energy,Utilities,United States,USD
+SO,Southern Company,Utilities,United States,USD
+DUK,Duke Energy,Utilities,United States,USD
+IBE.MC,Iberdrola,Utilities,Spain,EUR
+ENEL.MI,Enel,Utilities,Italy,EUR
+NG.L,National Grid,Utilities,United Kingdom,GBp
+PLD,Prologis,Real Estate,United States,USD
+AMT,American Tower,Real Estate,United States,USD
+EQIX,Equinix,Real Estate,United States,USD
+WELL,Welltower,Real Estate,United States,USD
+SPG,Simon Property Group,Real Estate,United States,USD
+O,Realty Income,Real Estate,United States,USD

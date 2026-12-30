@@ -1,0 +1,49 @@
+name: 200W-Radar
+
+on:
+  schedule:
+    # Montag bis Freitag 21:40 UTC = nach US-Börsenschluss (22:40 MEZ / 23:40 MESZ).
+    # Lieber morgens? Dann z. B. "10 6 * * 2-6" (Di–Sa, 07:10 MEZ / 08:10 MESZ).
+    - cron: "40 21 * * 1-5"
+  workflow_dispatch:        # erlaubt "Run workflow" von Hand im Actions-Tab
+
+permissions:
+  contents: write           # der Lauf speichert die neuen Daten im Repository
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Abhängigkeiten installieren
+        run: pip install -r requirements.txt
+
+      - name: Kurse prüfen und melden
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+        run: |
+          # Ohne eigene Angabe: die GitHub-Pages-Adresse dieses Repositories
+          : "${DASHBOARD_URL:=https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/}"
+          export DASHBOARD_URL
+          python -m radar.run
+
+      - name: Daten speichern
+        run: |
+          git config user.name "200w-radar"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json data/
+          git diff --cached --quiet || git commit -m "Daten $(date -u +%F)"
+          git push

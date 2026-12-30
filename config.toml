@@ -1,0 +1,31 @@
+# 200W-Radar – Einstellungen
+# Alle Prozentwerte = Abstand des Kurses zum 200-Wochen-Durchschnitt.
+
+[universe]
+# Weltweiter ETF, dessen Bestandsliste als Aktien-Universum dient.
+name = "iShares MSCI ACWI ETF"
+holdings_url = "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf/latest-holdings.csv"
+top_per_sector = 25     # die größten N Titel je Branche (nach ETF-Gewicht) ...
+top_overall = 100       # ... plus die größten N insgesamt
+refresh_days = 7        # so oft wird die Bestandsliste neu geladen
+extra = []              # zusätzliche Yahoo-Ticker, z. B. ["RHM.DE", "PLTR"]
+exclude = []            # Yahoo-Ticker, die nie überwacht werden sollen
+
+[zones]
+touch = 1.5             # "am 200W": Kurs innerhalb ±1,5 % (oder Wochentief berührt ihn)
+near = 5.0              # "nah": bis 5 % darüber
+watch = 10.0            # "im Blick": bis 10 % darüber (nur im Dashboard, kein Push)
+hysteresis = 0.5        # Puffer in Prozentpunkten gegen Hin-und-her-Springen an den Grenzen
+
+[alerts]
+events = ["approach", "touch", "break", "retest", "reclaim"]
+cooldown_days = 14      # gleiche Meldung für dieselbe Aktie frühestens nach N Tagen wieder
+max_per_group = 12      # längere Listen werden in der Nachricht gekürzt
+weekly_summary = true   # freitags ein kurzer Überblick, auch wenn sich nichts geändert hat
+
+[data]
+weeks = 200             # Länge des Durchschnitts in Wochen
+history = "10y"         # Kurshistorie, die geladen wird
+chart_weeks = 156       # Wochen pro Mini-Chart im Dashboard
+workers = 4             # parallele Abrufe bei Yahoo
+pause = 0.35            # Sekunden Pause pro Abruf (schont das Yahoo-Limit)

@@ -181,3 +181,26 @@ def step(
     else:
         event = None
     return new, event
+
+
+def extras(bars: pd.DataFrame) -> dict:
+    """Abstand zum Hoch und Kursentwicklung, alles in Prozent (None bei zu kurzer Historie).
+
+    hi   Abstand zum höchsten Kurs der letzten 52 Wochen
+    ath  Abstand zum höchsten Kurs im geladenen Zeitraum
+    r6   Kursveränderung über 26 Wochen, r12 über 52 Wochen
+    """
+    close, high = bars["Close"], bars["High"]
+    price = float(close.iloc[-1])
+
+    def change(weeks: int) -> float | None:
+        if len(close) <= weeks or not close.iloc[-1 - weeks] > 0:
+            return None
+        return round((price / float(close.iloc[-1 - weeks]) - 1) * 100, 1)
+
+    top52, top = float(high.iloc[-52:].max()), float(high.max())
+    return {
+        "hi": round(min(price / top52 - 1, 0) * 100, 1) if top52 > 0 else None,
+        "ath": round(min(price / top - 1, 0) * 100, 1) if top > 0 else None,
+        "r6": change(26), "r12": change(52),
+    }

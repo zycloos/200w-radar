@@ -82,3 +82,20 @@ def bars(stocks: list[dict], today: date, weeks: int = 520) -> dict[str, pd.Data
         out[stocks[i]["symbol"]] = pd.DataFrame(
             {"Close": close, "High": close * (1 + spread), "Low": close * (1 - spread)}, index=index)
     return out
+
+
+def fundamentals(stocks: list[dict]) -> dict[str, dict]:
+    """Erfundene Kennzahlen, damit die Ampel im Probelauf alle Farben zeigt."""
+    rng = np.random.default_rng(7)
+    out = {}
+    for i, stock in enumerate(stocks):
+        if i % 11 == 10:
+            continue                                 # manche Aktien ohne Angaben
+        pe = float(rng.uniform(8, 34))
+        out[stock["symbol"]] = {
+            "pe": -4.0 if i % 23 == 5 else round(pe, 1), "pet": round(pe * 1.1, 1),
+            "fcf": round(float(rng.uniform(0.5, 8)), 1), "div": round(float(rng.uniform(0, 4)), 1),
+            "rg": round(float(rng.normal(5, 9)), 1), "eg": round(float(rng.normal(6, 18)), 1),
+            "mg": round(float(rng.normal(14, 9)), 1), "debt": round(float(rng.uniform(0.2, 5.5)), 1),
+        }
+    return out

@@ -65,7 +65,7 @@ US_ALIASES = {"BRKB": "BRK-B", "BFB": "BF-B", "BFA": "BF-A"}
 MINOR_UNITS = {".L": "GBp", ".TA": "ILA", ".JO": "ZAc"}
 
 CORPORATE = {"INC", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LIMITED", "PLC", "AG",
-             "SA", "SE", "NV", "AB", "ASA", "AS", "OYJ", "SPA", "KGAA", "TBK", "BHD", "PT"}
+             "SA", "SE", "NV", "AB", "ASA", "AS", "OYJ", "SPA", "KGAA", "TBK", "BHD", "PT", "REIT", "COM", "N", "PAR", "PS", "HOLDINGS", "HOLDING"}
 SHARE_CLASS = re.compile(
     r"\b(CLASS|CL|SERIES)\s+[A-Z0-9]\b.*$"
     r"|\b(NON[- ]VOTING|PREF|PREFERRED|PRF|ADR|ADS|GDR|NVDR|SPONSORED)\b.*$"
@@ -119,20 +119,22 @@ ACRONYMS = {
     "KLA", "AMD", "TJX", "CME", "ICE", "NEC", "SK", "LG", "KB", "DBS", "ICICI", "HDFC", "NTT",
     "KDDI", "CVS", "UPS", "EOG", "ADP", "PNC", "US", "UK", "II", "III", "PDD", "JD", "BYD", "CSL",
     "ANZ", "RTX", "GM", "HP", "EQT", "NXP", "ASM", "BAE", "ENI", "EDP", "UCB", "DSV", "KBC", "OMV",
-    "RELX", "CRH", "AON", "MSCI", "KKR", "DTE", "AES", "NRG", "AIG", "BNY", "SSE", "TDK", "3M",
+    "ASML", "RELX", "CRH", "AON", "MSCI", "KKR", "DTE", "AES", "NRG", "AIG", "BNY", "SSE", "TDK", "3M",
 }
 SPELLING = {
     "JPMORGAN": "JPMorgan", "MCDONALDS": "McDonald's", "PAYPAL": "PayPal", "NESTLE": "Nestlé",
     "ABBVIE": "AbbVie", "UNITEDHEALTH": "UnitedHealth", "TOTALENERGIES": "TotalEnergies",
     "BLACKROCK": "BlackRock", "SERVICENOW": "ServiceNow", "ASTRAZENECA": "AstraZeneca",
     "MERCADOLIBRE": "MercadoLibre", "CONOCOPHILLIPS": "ConocoPhillips", "L'OREAL": "L'Oréal",
-    "LOREAL": "L'Oréal", "GLAXOSMITHKLINE": "GlaxoSmithKline", "WALMART": "Walmart",
+    "LOREAL": "L'Oréal", "LAIR": "L'Air", "EXXONMOBIL": "ExxonMobil", "PEPSICO": "PepsiCo",
+    "APPLOVIN": "AppLovin", "NEXTERA": "NextEra", "MCDONALD'S": "McDonald's", "GLAXOSMITHKLINE": "GlaxoSmithKline", "WALMART": "Walmart",
 }
 
 
 def display_name(name: str, ticker: str = "") -> str:
     """'BERKSHIRE HATHAWAY INC CLASS B' -> 'Berkshire Hathaway'."""
-    words = re.sub(r"[^A-Z0-9&' -]", " ", SHARE_CLASS.sub("", name.upper())).split()
+    cleaned = re.sub(r"\bSOCIETE ANONYME\b.*$", "", SHARE_CLASS.sub("", name.upper()))
+    words = re.sub(r"[^A-Z0-9&' -]", " ", cleaned).split()
     while len(words) > 1 and (words[-1] in CORPORATE or words[-1] == "&"):
         words.pop()
 
@@ -141,7 +143,7 @@ def display_name(name: str, ticker: str = "") -> str:
             return SPELLING[word]
         bare = re.sub(r"[^A-Z]", "", word)
         no_vowel = bool(bare) and not re.search(r"[AEIOUY]", bare)
-        if word == ticker.upper() or word in ACRONYMS or "&" in word or no_vowel:
+        if word in ACRONYMS or "&" in word or no_vowel:
             return word                                   # ASML, AT&T, LVMH, HSBC
         return "-".join(part.capitalize() for part in word.split("-"))
 
@@ -250,7 +252,7 @@ def download(url: str) -> str:
 
 def get_universe(cfg: Universe, today: date, log=print) -> dict:
     """Liefert das Universum: frisch geladen, sonst aus dem Cache, zur Not die Notfall-Liste."""
-    fingerprint = f"{cfg.holdings_url}|{cfg.top_per_sector}|{cfg.top_overall}"
+    fingerprint = f"v2|{cfg.holdings_url}|{cfg.top_per_sector}|{cfg.top_overall}"
     cached = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else None
     fresh = (
         cached is not None

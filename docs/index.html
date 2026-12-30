@@ -9,216 +9,213 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="200W-Radar">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121a21" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1217" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
-/* Farben: Orange = oberhalb und nah am 200W, Blau = darunter ("unter Wasser"),
-   Grau = weit weg. Das Paar ist für Farbfehlsichtige geprüft (hell und dunkel). */
+/* Farben: Orange = oberhalb und nah am 200W, Blau = darunter, Grau = weit weg.
+   Grün/Gelb/Rot gehören allein der Ampel und tragen immer auch eine eigene Form. */
 :root {
   color-scheme: light dark;
-  --plane: #ffffff;
-  --ink: #14191d;
-  --ink-2: #5d6770;
-  --hair: #e3e7ea;
-  --axis: #b4bcc3;
+  --bg: #f2f4f7;
+  --card: #ffffff;
+  --ink: #10161c;
+  --ink-2: #5b6672;
+  --hair: #e6e9ed;
+  --axis: #b6bec7;
   --warm: #f47230;
   --cool: #257de0;
   --far: #c3c9ce;
+  --good: #0aac23;
+  --warn: #fbb315;
+  --bad: #dc3c3d;
   --warm-wash: rgba(244, 114, 48, .13);
   --cool-wash: rgba(37, 125, 224, .10);
-  --tint: rgba(20, 25, 29, .05);
-  --num: "DIN Alternate", "Bahnschrift", "Roboto Condensed", system-ui, sans-serif;
-  --txt: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tint: rgba(16, 22, 28, .05);
+  --shadow: 0 1px 2px rgba(16, 22, 28, .05), 0 6px 20px rgba(16, 22, 28, .04);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --plane: #121a21;
-    --ink: #e9eef2;
-    --ink-2: #97a4af;
-    --hair: #25303a;
-    --axis: #4a5865;
+    --bg: #0d1217;
+    --card: #171e26;
+    --ink: #eaeff3;
+    --ink-2: #98a4b0;
+    --hair: #27313b;
+    --axis: #4b5966;
     --warm: #e76624;
     --cool: #338ced;
     --far: #46535f;
     --warm-wash: rgba(231, 102, 36, .18);
     --cool-wash: rgba(51, 140, 237, .15);
-    --tint: rgba(233, 238, 242, .07);
+    --tint: rgba(234, 239, 243, .07);
+    --shadow: none;
   }
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0;
-  background: var(--plane);
-  color: var(--ink);
-  font: 16px/1.4 var(--txt);
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 main {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
-           calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  max-width: 600px; margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right))
+           calc(44px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
 }
-h1, h2, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--cool); outline-offset: 2px; }
 [hidden] { display: none !important; }
-.num { font-family: var(--num); font-weight: 700; font-variant-numeric: tabular-nums; }
+.num { font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
 
 /* Kopf */
-.top { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; }
-.top h1 { font: 700 27px/1.1 var(--num); letter-spacing: .01em; }
-.top .stand { font-size: 13px; color: var(--ink-2); text-align: right; }
-.top .lede { grid-column: 1 / -1; margin-top: 4px; font-size: 14px; color: var(--ink-2); }
-.notice {
-  margin-top: 12px; padding: 9px 12px; font-size: 14px;
-  border: 1px solid var(--axis); border-left: 3px solid var(--ink); border-radius: 2px;
-}
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 0 4px; }
+.top h1 { font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.lede { margin: 4px 4px 0; font-size: 14px; color: var(--ink-2); }
+.lede.stand { margin-top: 0; }
+.notice { margin-top: 14px; padding: 12px 14px; font-size: 14px; border-left: 4px solid var(--ink); border-radius: 12px; background: var(--card); }
 
 /* Zonen: Zahlen und Filter in einem */
-.zones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
-.zones button {
-  padding: 8px 7px 7px; border: 1px solid var(--hair); border-radius: 3px;
-  display: grid; row-gap: 1px;
-}
-.zones button[aria-pressed="true"] { border-color: var(--ink); background: var(--tint); }
-.zones .zc { font: 700 25px/1.05 var(--num); }
-.zones .zl { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.zones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.zones button { padding: 11px 4px 10px 10px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); display: grid; row-gap: 2px; }
+.zones button[aria-pressed="true"] { background: var(--ink); color: var(--card); }
+.zones .zc { font-size: 26px; line-height: 1.05; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.zones .zl { display: flex; align-items: center; gap: 3px; font-size: 11.5px; overflow: hidden; color: var(--ink-2); white-space: nowrap; }
+.zones button[aria-pressed="true"] .zl { color: inherit; opacity: .8; }
 .glyph { flex: none; }
 
 /* Abschnitte */
-section { margin-top: 28px; }
-h2 { font: 600 16px/1.3 var(--txt); }
-.sub { margin-top: 2px; font-size: 13px; color: var(--ink-2); }
+section { margin-top: 22px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 4px 8px; }
+h2 { font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+.sec-head .count { font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sub { font-size: 13px; color: var(--ink-2); }
 
 /* Streifen-Diagramm */
-.strip-wrap { position: relative; margin-top: 10px; }
+.strip-card { padding: 14px 14px 8px; }
+.strip-wrap { position: relative; margin-top: 8px; }
 #strip { display: block; touch-action: pan-y; cursor: pointer; }
-#strip text { font: 12px var(--txt); fill: var(--ink-2); }
+#strip text { font: 12px system-ui, -apple-system, sans-serif; fill: var(--ink-2); }
 #strip .tick { font-variant-numeric: tabular-nums; }
-#strip .mid { font: 700 12.5px var(--num); fill: var(--ink); }
+#strip .mid { font-weight: 700; fill: var(--ink); }
 #strip .lab { font-size: 13px; }
-#strip .dot.dim { opacity: .22; }
+#strip .dot.dim { opacity: .2; }
 #strip .dot.stale { opacity: .5; }
 #strip .hit { fill: transparent; outline: none; pointer-events: none; }
 #strip .hit:focus-visible + .halo, #strip .dot.sel .halo { stroke: var(--ink); }
 #strip .halo { fill: none; stroke: transparent; stroke-width: 1.5; pointer-events: none; }
 .callout {
-  position: absolute; z-index: 2; max-width: 240px;
+  position: absolute; z-index: 2; max-width: 250px;
   display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: baseline;
-  padding: 6px 10px 7px; border-radius: 3px;
-  background: var(--ink); color: var(--plane);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+  padding: 8px 12px 9px; border-radius: 12px; background: var(--ink); color: var(--card);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
 }
-.callout .cv { font: 700 17px/1.2 var(--num); }
+.callout .cv { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .callout .cn { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .callout .cd { grid-column: 1 / -1; font-size: 12px; opacity: .75; }
 
 /* Letzte Wechsel */
-.log ul { margin-top: 8px; border-top: 1px solid var(--hair); }
-.log li button {
-  width: 100%; display: grid; grid-template-columns: 46px 1fr auto; column-gap: 8px; align-items: baseline;
-  padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 14px;
-}
+.log .card { padding: 2px 14px; }
+.log li + li { border-top: 1px solid var(--hair); }
+.log li button { width: 100%; display: grid; grid-template-columns: 44px 1fr auto; column-gap: 8px; align-items: baseline; padding: 11px 0; font-size: 14px; }
 .log .when { color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.log .fig { font: 700 15px var(--num); }
-.log details summary, #far > summary {
-  padding: 10px 0; font-size: 14px; color: var(--ink-2); cursor: pointer;
-}
+.log .fig { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.log details { border-top: 1px solid var(--hair); }
+summary { padding: 12px 0; font-size: 14px; color: var(--ink-2); cursor: pointer; }
 
-/* Liste */
-.list-head { display: flex; align-items: center; gap: 12px; }
-.list-head h2 { flex: 1; }
+/* Suche */
 #q {
-  width: 44%; min-width: 0; height: 34px; padding: 0 10px; font: 15px var(--txt);
-  color: var(--ink); background: transparent; border: 1px solid var(--axis); border-radius: 3px;
+  width: 100%; height: 44px; margin-top: 22px; padding: 0 16px; font: inherit;
+  color: var(--ink); background: var(--card); border: 0; border-radius: 14px; box-shadow: var(--shadow);
   -webkit-appearance: none; appearance: none;
 }
 #q::placeholder { color: var(--ink-2); }
-.rows { margin-top: 10px; border-top: 1px solid var(--hair); }
-.rows > li { border-bottom: 1px solid var(--hair); }
-.rows > li.flash { background: var(--tint); }
-.row {
-  width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 100px 84px;
-  column-gap: 10px; align-items: center; padding: 10px 0; min-height: 56px;
-}
-.row.plain { grid-template-columns: minmax(0, 1fr) 84px; }
+
+/* Liste */
+.group .card { padding: 0 14px; overflow: hidden; }
+.rows > li + li { border-top: 1px solid var(--hair); }
+.rows > li.flash { background: var(--tint); margin: 0 -14px; padding: 0 14px; }
+.row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 92px 82px; column-gap: 10px; align-items: center; padding: 12px 0; min-height: 62px; }
+.row.plain { grid-template-columns: minmax(0, 1fr) 82px; }
 .row .nm { font-weight: 600; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
-.row .meta { display: flex; gap: 8px; margin-top: 1px; font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+.row .meta { display: flex; gap: 8px; margin-top: 2px; font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; }
 .row .meta .sc { overflow: hidden; text-overflow: ellipsis; }
 .row .spark { display: block; }
 .row .fg { text-align: right; }
-.row .fg .v { font: 700 20px/1.15 var(--num); display: block; }
-.row .fg .z { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
-.empty { padding: 18px 0; color: var(--ink-2); font-size: 14px; }
+.row .fg .v { display: block; font-size: 19px; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.lights { display: inline-flex; gap: 5px; margin-top: 5px; vertical-align: top; }
+.empty { padding: 18px 4px; color: var(--ink-2); font-size: 14px; }
+.far-box { margin-top: 22px; }
+.far-box > summary { padding: 4px; font-size: 16px; font-weight: 600; color: var(--ink); }
 
 /* Detail */
 .detail { padding: 2px 0 16px; }
+.amp { display: grid; row-gap: 10px; padding: 12px; border-radius: 14px; background: var(--tint); }
+.amp-row { display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; align-items: start; }
+.amp-row svg { margin-top: 3px; }
+.amp-row .t { font-size: 14px; font-weight: 600; }
+.amp-row .x { font-size: 13.5px; color: var(--ink-2); }
+h3 { margin: 16px 0 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
 .readout { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; align-items: baseline; font-size: 13px; color: var(--ink-2); min-height: 22px; }
-.readout b { font: 700 15px var(--num); color: var(--ink); margin-left: 4px; }
+.readout b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); margin-left: 4px; }
 .readout .key { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--ink); vertical-align: middle; margin-right: 5px; }
 .readout .key.avg { border-top: 2px dashed var(--ink-2); }
 .readout .wk { flex-basis: 100%; }
 .chart { display: block; margin-top: 6px; touch-action: pan-y; outline-offset: 4px; }
-.chart text { font: 11px var(--txt); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 8px; margin-top: 12px; }
+.chart text { font: 11px system-ui, -apple-system, sans-serif; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 10px; }
 .facts dt { font-size: 12.5px; color: var(--ink-2); }
-.facts dd { font-size: 15px; }
+.facts dd { font-size: 15px; font-variant-numeric: tabular-nums; }
 
 /* Fuß */
-footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-2); }
-footer p + p { margin-top: 6px; }
-footer details { margin-top: 6px; }
-footer summary { cursor: pointer; }
+footer { margin-top: 30px; padding: 0 4px; font-size: 13px; color: var(--ink-2); }
+footer p + p, footer details { margin-top: 8px; }
+footer .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+footer .legend span { display: inline-flex; align-items: center; gap: 5px; }
 footer li { margin-top: 4px; }
 
-@media (min-width: 480px) {
-  .row { grid-template-columns: minmax(0, 1fr) 150px 92px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .rows > li { transition: background-color .6s; }
-}
+@media (min-width: 480px) { .row { grid-template-columns: minmax(0, 1fr) 150px 92px; } }
+@media (prefers-reduced-motion: no-preference) { .rows > li { transition: background-color .6s; } }
 </style>
 </head>
 <body>
 <main>
   <header class="top">
     <h1>200W-Radar</h1>
-    <p class="stand" id="stand"></p>
-    <p class="lede" id="lede">Daten werden geladen …</p>
   </header>
+  <p class="lede" id="lede">Daten werden geladen …</p>
+  <p class="lede stand" id="stand"></p>
   <p class="notice" id="notice" hidden></p>
 
   <div class="zones" id="zones" role="group" aria-label="Nach Zone filtern"></div>
 
   <section aria-labelledby="h-strip">
-    <h2 id="h-strip">Abstand zum 200-Wochen-Durchschnitt</h2>
-    <p class="sub">Ein Punkt je Aktie, nach Branche. Antippen zeigt den Namen. Rechts: Anzahl mit mehr als 15 % Abstand.</p>
-    <div class="strip-wrap">
-      <svg id="strip" role="group" aria-labelledby="h-strip"></svg>
-      <button class="callout" id="callout" hidden></button>
+    <div class="card strip-card">
+      <h2 id="h-strip">Abstand zum 200W</h2>
+      <p class="sub">Ein Punkt je Aktie, nach Branche. Antippen zeigt den Namen. Rechts: Anzahl mit mehr als 15 % Abstand.</p>
+      <div class="strip-wrap">
+        <svg id="strip" role="group" aria-labelledby="h-strip"></svg>
+        <button class="callout" id="callout" hidden></button>
+      </div>
     </div>
   </section>
 
   <section class="log" id="log" aria-labelledby="h-log" hidden>
-    <h2 id="h-log">Letzte Wechsel</h2>
-    <ul id="log-new"></ul>
-    <details id="log-more" hidden><summary>Ältere anzeigen</summary><ul id="log-old"></ul></details>
+    <div class="sec-head"><h2 id="h-log">Letzte Wechsel</h2></div>
+    <div class="card">
+      <ul id="log-new"></ul>
+      <details id="log-more" hidden><summary></summary><ul id="log-old"></ul></details>
+    </div>
   </section>
 
-  <section aria-labelledby="h-list">
-    <div class="list-head">
-      <h2 id="h-list">In Reichweite</h2>
-      <input type="search" id="q" placeholder="Aktie suchen" aria-label="Aktie suchen" autocomplete="off">
-    </div>
-    <ol class="rows" id="rows"></ol>
-    <details id="far" hidden><summary></summary><ol class="rows" id="rows-far"></ol></details>
-  </section>
+  <input type="search" id="q" placeholder="Aktie suchen" aria-label="Aktie suchen" autocomplete="off">
+  <div id="groups"></div>
+  <details class="far-box" id="far" hidden><summary></summary><div class="group"><div class="card"><ol class="rows" id="rows-far"></ol></div></div></details>
 
   <footer id="foot"></footer>
 </main>
@@ -241,6 +238,8 @@ const EVENTS = {
   retest: "testet den 200W von unten",
   reclaim: "ist zurück über dem 200W",
 };
+const AMPEL = [["v", "Bewertung"], ["q", "Geschäft"], ["u", "Umfeld"]];
+const LIGHT_WORD = { g: "grün", y: "gelb", r: "rot" };
 const SVG = "http://www.w3.org/2000/svg";
 const $ = (sel) => document.querySelector(sel);
 
@@ -302,6 +301,22 @@ function glyph(zone, size = 14) {
   return g;
 }
 
+/* Ampel-Zeichen: Kreis = grün, Dreieck = gelb, Quadrat = rot, leerer Ring = keine Angabe.
+   Jede Farbe hat ihre eigene Form, damit sie auch ohne Farbsehen unterscheidbar bleibt. */
+function light(code, size = 11) {
+  const g = svg("svg", { class: "glyph", width: size, height: size, viewBox: "0 0 12 12", "aria-hidden": "true" });
+  if (code === "g") g.append(svg("circle", { cx: 6, cy: 6, r: 5.5, fill: "var(--good)" }));
+  else if (code === "y") g.append(svg("path", { d: "M6 0.6 L11.8 11 L0.2 11 Z", fill: "var(--warn)" }));
+  else if (code === "r") g.append(svg("rect", { x: 0.8, y: 0.8, width: 10.4, height: 10.4, rx: 2, fill: "var(--bad)" }));
+  else g.append(svg("circle", { cx: 6, cy: 6, r: 4.6, fill: "none", stroke: "var(--axis)", "stroke-width": 1.6 }));
+  return g;
+}
+function lightsRow(s) {
+  if (!s.amp) return null;
+  const label = AMPEL.map(([k, name]) => `${name} ${LIGHT_WORD[s.amp[k][0]] || "ohne Angabe"}`).join(", ");
+  return el("span", { class: "lights", role: "img", "aria-label": label }, AMPEL.map(([k]) => light(s.amp[k][0])));
+}
+
 /* ---------- Kopf, Zonen, Fuß ---------- */
 
 function renderHead() {
@@ -311,7 +326,7 @@ function renderHead() {
   const u = DATA.universe, n = DATA.stocks.length;
   $("#lede").textContent = DATA.demo
     ? `${n} erfundene Beispiel-Aktien`
-    : `${n} der größten Aktien aus dem ${u.name} (${u.rule})`;
+    : `${n} der größten Aktien aus dem ${u.name}`;
 
   const notes = [];
   const ageDays = (Date.now() - made.getTime()) / 864e5;
@@ -327,8 +342,7 @@ function renderHead() {
 }
 
 function renderZones() {
-  const host = $("#zones");
-  host.replaceChildren(...FILTERS.map((zone) => el("button", {
+  $("#zones").replaceChildren(...FILTERS.map((zone) => el("button", {
     type: "button", "aria-pressed": String(filter === zone),
     onclick: () => { filter = filter === zone ? null : zone; query = ""; $("#q").value = ""; renderZones(); renderStrip(); renderList(); },
   },
@@ -339,13 +353,22 @@ function renderZones() {
 
 function renderFoot() {
   const z = DATA.zones, foot = $("#foot");
+  const hasLights = DATA.stocks.some((s) => s.amp);
   const lines = [
     `Am 200W: Kurs höchstens ${pct(z.touch, false)} vom ${DATA.weeks}-Wochen-Durchschnitt entfernt oder Wochentief hat ihn berührt. ` +
     `Nah: bis ${pct(z.near, false)} darüber. Im Blick: bis ${pct(z.watch, false)} darüber. Darunter: mehr als ${pct(z.touch, false)} darunter.`,
-    DATA.demo ? null : `Aktienliste: ${DATA.universe.name}` + (/^\d{4}-\d\d-\d\d$/.test(DATA.universe.as_of || "") ? `, Bestände vom ${dmy(DATA.universe.as_of)}.` : "."),
-    DATA.demo ? null : "Kurse: Yahoo Finance, Wochenschluss bzw. letzter Kurs der laufenden Woche, in Handelswährung. Die Daten können Fehler enthalten.",
+    hasLights ? "Ampel je Aktie, von links: Bewertung (erwartetes KGV gegen den Branchenschnitt), Geschäft (Umsatz, Gewinn, Marge, Schulden), Umfeld (Kurs über 6 Monate gegen die Branche)." : null,
   ].filter(Boolean);
   foot.replaceChildren(...lines.map((text) => el("p", { text })));
+  if (hasLights) foot.append(el("p", { class: "legend" },
+    [["g", "günstig bzw. intakt"], ["y", "durchwachsen"], ["r", "teuer bzw. schwach"], [null, "keine Angabe"]]
+      .map(([code, text]) => el("span", {}, light(code), text))));
+  const more = [
+    DATA.demo ? null : `Aktienliste: ${DATA.universe.name}, ${DATA.universe.rule}` + (/^\d{4}-\d\d-\d\d$/.test(DATA.universe.as_of || "") ? `, Bestände vom ${dmy(DATA.universe.as_of)}.` : "."),
+    DATA.demo ? null : "Kurse und Kennzahlen: Yahoo Finance, in Handelswährung" + (DATA.fundamentals_date ? `; Kennzahlen vom ${dmy(DATA.fundamentals_date)}` : "") + ". Die Daten können Fehler enthalten.",
+    "Die Ampel stellt Zahlen nebeneinander. Sie ist keine Kauf- oder Verkaufsempfehlung.",
+  ].filter(Boolean);
+  foot.append(...more.map((text) => el("p", { text })));
   if (DATA.skipped && DATA.skipped.length) {
     foot.append(el("details", {},
       el("summary", { text: `${DATA.skipped.length} Titel ohne Auswertung` }),
@@ -359,7 +382,7 @@ function renderStrip() {
   const host = $("#strip");
   const W = host.parentNode.clientWidth;
   if (!W) return;
-  const L = 98, R = 40, TOP = 24, ROW = 26, LO = -10, HI = 15;
+  const L = 108, R = 38, TOP = 24, ROW = 26, LO = -10, HI = 15;
   const known = Object.keys(DATA.sectors || {});
   const present = [...new Set(DATA.stocks.map((s) => s.sec))];
   const sectors = known.filter((s) => present.includes(s)).concat(present.filter((s) => !known.includes(s)));
@@ -373,7 +396,6 @@ function renderStrip() {
   host.setAttribute("width", W);
   host.setAttribute("height", H);
 
-  // Flächen: links vom 200W "unter Wasser", um den 200W das Band "am 200W"
   host.append(
     svg("rect", { x: x0, y: TOP, width: X(-z.touch) - x0, height: H - TOP - 4, fill: "var(--cool-wash)" }),
     svg("rect", { x: X(-z.touch), y: TOP, width: X(z.touch) - X(-z.touch), height: H - TOP - 4, fill: "var(--warm-wash)" }),
@@ -388,7 +410,7 @@ function renderStrip() {
   const dots = [];
   sectors.forEach((sector, i) => {
     const cy = TOP + ROW * i + ROW / 2;
-    host.append(svg("line", { x1: 0, x2: W, y1: TOP + ROW * (i + 1), y2: TOP + ROW * (i + 1), stroke: "var(--hair)" }));
+    if (i) host.append(svg("line", { x1: 0, x2: W, y1: TOP + ROW * i, y2: TOP + ROW * i, stroke: "var(--hair)" }));
     host.append(svg("text", { x: 0, y: cy + 4.5, class: "lab", text: sectorName(sector) }));
     const inRow = DATA.stocks.filter((s) => s.sec === sector);
     const beyond = inRow.filter((s) => s.d > HI).length;
@@ -408,11 +430,11 @@ function renderStrip() {
   for (const { s, cx, cy } of dots) {
     const g = svg("g", { class: "dot" + (filter && s.z !== filter ? " dim" : "") + (s.stale ? " stale" : "") + (selected === s.s ? " sel" : ""), "data-s": s.s });
     if (s.z === "touch") g.append(
-      svg("circle", { cx, cy, r: 8, fill: "var(--plane)", stroke: "var(--warm)", "stroke-width": 1.5 }),
+      svg("circle", { cx, cy, r: 8, fill: "var(--card)", stroke: "var(--warm)", "stroke-width": 1.5 }),
       svg("circle", { cx, cy, r: 4.5, fill: "var(--warm)" }));
-    else if (s.z === "watch") g.append(svg("circle", { cx, cy, r: 4, fill: "var(--plane)", stroke: "var(--warm)", "stroke-width": 2 }));
-    else if (s.z === "far") g.append(svg("circle", { cx, cy, r: 3.5, fill: "var(--far)", stroke: "var(--plane)", "stroke-width": 1.5 }));
-    else g.append(svg("circle", { cx, cy, r: 5.5, fill: s.z === "below" ? "var(--cool)" : "var(--warm)", stroke: "var(--plane)", "stroke-width": 2 }));
+    else if (s.z === "watch") g.append(svg("circle", { cx, cy, r: 4, fill: "var(--card)", stroke: "var(--warm)", "stroke-width": 2 }));
+    else if (s.z === "far") g.append(svg("circle", { cx, cy, r: 3.5, fill: "var(--far)", stroke: "var(--card)", "stroke-width": 1.5 }));
+    else g.append(svg("circle", { cx, cy, r: 5.5, fill: s.z === "below" ? "var(--cool)" : "var(--warm)", stroke: "var(--card)", "stroke-width": 2 }));
     // unsichtbarer Fokus-Punkt für die Tastatur; mit Finger oder Maus zählt der nächstgelegene Punkt
     const hit = svg("circle", { class: "hit", cx, cy, r: 9, tabindex: 0, role: "button", "aria-label": `${s.n}, ${pct(s.d)}, ${ZONES[s.z].label}` });
     hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickDot({ s, cx, cy }); } });
@@ -440,7 +462,6 @@ function nearestDot(e) {
   }
   return best;
 }
-
 function showCallout(s, cx, cy) {
   const box = $("#callout");
   box.replaceChildren(
@@ -465,9 +486,8 @@ function renderLog() {
     el("span", { class: "when", text: dmy(e.date).slice(0, 6) }),
     el("span", {}, el("b", { text: e.name }), " " + (EVENTS[e.event] || e.event)),
     el("span", { class: "fig", text: pct(e.dist) })));
-  // die wichtigsten fünf des letzten Laufs sofort, alles Weitere aufklappbar
   const newest = log[0].date;
-  const fresh = log.filter((e) => e.date === newest).slice(0, 5);
+  const fresh = log.filter((e) => e.date === newest).slice(0, 4);
   const rest = log.filter((e) => !fresh.includes(e));
   $("#log-new").replaceChildren(...fresh.map(item));
   $("#log-more").hidden = !rest.length;
@@ -475,25 +495,36 @@ function renderLog() {
   $("#log-old").replaceChildren(...rest.map(item));
 }
 
-/* ---------- Liste ---------- */
+/* ---------- Liste: je Zone eine Karte ---------- */
+
+function groupEl(title, stocks) {
+  return el("section", { class: "group" },
+    el("div", { class: "sec-head" }, el("h2", { text: title }), el("span", { class: "count", text: String(stocks.length) })),
+    el("div", { class: "card" }, el("ol", { class: "rows" }, stocks.map(rowEl))));
+}
 
 function renderList() {
   rowIndex.clear();
   const q = query.trim().toLowerCase();
   const match = (s) => !q || s.n.toLowerCase().includes(q) || s.s.toLowerCase().includes(q);
-  const near = DATA.stocks.filter((s) => s.z !== "far" && (!filter || s.z === filter) && match(s));
-  const far = filter ? [] : DATA.stocks.filter((s) => s.z === "far" && match(s));
+  const host = $("#groups"), farBox = $("#far");
+  const far = DATA.stocks.filter((s) => s.z === "far" && match(s));
 
-  $("#h-list").textContent = q ? "Suchergebnis" : filter ? ZONES[filter].title : "In Reichweite";
-  const rows = $("#rows");
-  rows.replaceChildren(...(q ? near.concat(far) : near).map(rowEl));
-  if (!rows.children.length) {
-    rows.append(el("li", { class: "empty", text: q ? "Keine Aktie passt zur Suche."
-      : filter ? `Gerade ist keine Aktie in der Zone „${ZONES[filter].title}“.`
-      : "Gerade ist keine Aktie in Reichweite des 200W." }));
+  if (q) {
+    const hits = DATA.stocks.filter(match);
+    host.replaceChildren(hits.length ? groupEl("Suchergebnis", hits) : el("p", { class: "empty", text: "Keine Aktie passt zur Suche." }));
+    farBox.hidden = true;
+    return;
   }
-  const farBox = $("#far");
-  farBox.hidden = Boolean(q) || !far.length;
+  const groups = (filter ? [filter] : FILTERS)
+    .map((zone) => [zone, DATA.stocks.filter((s) => s.z === zone)])
+    .filter(([, list]) => list.length || filter);
+  host.replaceChildren(...groups.map(([zone, list]) => list.length
+    ? groupEl(ZONES[zone].title, list)
+    : el("p", { class: "empty", text: `Gerade ist keine Aktie in der Zone „${ZONES[zone].title}“.` })));
+  if (!groups.length) host.append(el("p", { class: "empty", text: "Gerade ist keine Aktie in Reichweite des 200W." }));
+
+  farBox.hidden = Boolean(filter) || !far.length;
   if (!farBox.hidden) {
     farBox.querySelector("summary").textContent = `${far.length} Aktien weiter weg`;
     $("#rows-far").replaceChildren(...far.map(rowEl));
@@ -507,9 +538,7 @@ function rowEl(s) {
       el("span", { class: "nm", text: s.n }),
       el("span", { class: "meta" }, el("span", { text: s.s }), el("span", { class: "sc", text: sectorName(s.sec) }))),
     hasChart ? sparkline(s) : null,
-    el("span", { class: "fg" },
-      el("span", { class: "v", text: pct(s.d) }),
-      el("span", { class: "z" }, glyph(s.z, 12), el("span", { text: ZONES[s.z].label }))));
+    el("span", { class: "fg" }, el("span", { class: "v", text: pct(s.d) }), lightsRow(s)));
   const li = el("li", {}, head);
   let detail = null;
   head.addEventListener("click", () => {
@@ -539,7 +568,6 @@ function jumpTo(symbol) {
 
 /* ---------- Charts: Kurs gegen 200W ---------- */
 
-// Geometrie für beide Charts: Kurslinie, 200W-Linie und die Fläche dazwischen.
 function geometry(s, w, h, pad) {
   const c = s.ch.c, m = s.ch.m, n = c.length;
   const all = c.concat(m.filter((v) => v != null));
@@ -572,7 +600,7 @@ function gapWash(g, w, h) {
 const zoneColor = (zone) => zone === "below" ? "var(--cool)" : zone === "far" ? "var(--far)" : "var(--warm)";
 
 function sparkline(s) {
-  const w = 100, h = 34, g = geometry(s, w, h, { l: 1, r: 6, t: 5, b: 5 });
+  const w = 100, h = 36, g = geometry(s, w, h, { l: 1, r: 6, t: 5, b: 5 });
   const node = svg("svg", { class: "spark", viewBox: `0 0 ${w} ${h}`, width: "100%", height: h, preserveAspectRatio: "none", "aria-hidden": "true" });
   node.append(...gapWash(g, w, h),
     svg("path", { d: g.avgPath, fill: "none", stroke: "var(--ink-2)", "stroke-width": 1.2, "stroke-dasharray": "3 2.5", "vector-effect": "non-scaling-stroke" }),
@@ -582,7 +610,11 @@ function sparkline(s) {
 
 function detailEl(s) {
   const box = el("div", { class: "detail" });
-  if (s.ch) box.append(...bigChart(s));
+  if (s.amp) box.append(el("div", { class: "amp" }, AMPEL.map(([k, name]) => el("div", { class: "amp-row" },
+    light(s.amp[k][0], 14),
+    el("div", {}, el("div", { class: "t", text: name }), el("div", { class: "x", text: s.amp[k][1] }))))));
+  if (s.ch) { box.append(el("h3", { text: "Kurs und 200W, drei Jahre" })); box.append(...bigChart(s)); }
+
   const delta = s.d4 == null ? null : s.d - s.d4;
   const facts = [
     ["Kurs", price(s.p, s.cur)],
@@ -593,9 +625,35 @@ function detailEl(s) {
     [`In der Zone „${ZONES[s.z].title}“ seit`, dmy(s.since)],
   ];
   if (s.stale) facts.push(["Hinweis", "Stand eines früheren Laufs"]);
-  box.append(el("dl", { class: "facts" }, facts.map(([k, v]) => el("div", {}, el("dt", { text: k }), el("dd", { text: v })))));
+  box.append(el("h3", { text: "Lage zum 200W" }), factsEl(facts));
+
+  if (s.hi !== undefined) {
+    const versus = (own, rel) => own == null ? "–" : pct(own) + (rel == null ? "" : ` (${nf1.format(Math.abs(rel))} Punkte ${rel >= 0 ? "besser" : "schwächer"})`);
+    box.append(el("h3", { text: "Kursverlauf im Vergleich" }), factsEl([
+      ["Abstand zum 52-Wochen-Hoch", pct(s.hi)],
+      ["Abstand zum 10-Jahres-Hoch", pct(s.ath)],
+      ["6 Monate, gegen Branche", versus(s.r6, s.rs6)],
+      ["6 Monate, gegen alle Aktien hier", versus(s.r6, s.rm6)],
+      ["12 Monate, gegen Branche", versus(s.r12, s.rs12)],
+      ["12 Monate, gegen alle Aktien hier", versus(s.r12, s.rm12)],
+    ]));
+  }
+  if (s.f) {
+    const f = s.f, x = (v, unit = "") => v == null ? "–" : nf1.format(v) + unit;
+    box.append(el("h3", { text: "Bewertung und Geschäft" }), factsEl([
+      ["KGV, erwartete Gewinne", x(f.pe)],
+      ["KGV, letzte 12 Monate", x(f.pet)],
+      ["Free-Cashflow-Rendite", x(f.fcf, "\u00a0%")],
+      ["Dividendenrendite", x(f.div, "\u00a0%")],
+      ["Umsatz gegen Vorjahresquartal", f.rg == null ? "–" : pct(f.rg)],
+      ["Gewinn gegen Vorjahresquartal", f.eg == null ? "–" : pct(f.eg)],
+      ["Nettomarge", x(f.mg, "\u00a0%")],
+      ["Schulden zu EBITDA", x(f.debt, "×")],
+    ]));
+  }
   return box;
 }
+const factsEl = (facts) => el("dl", { class: "facts" }, facts.map(([k, v]) => el("div", {}, el("dt", { text: k }), el("dd", { text: v }))));
 
 function lastContact(s) {
   const years = Math.floor(s.lb / 52);
@@ -604,7 +662,7 @@ function lastContact(s) {
 }
 
 function bigChart(s) {
-  const wrapW = Math.min($("#rows").clientWidth || 358, 560);
+  const wrapW = Math.min(($("#groups").clientWidth || 358) - 28, 572);
   const w = wrapW, h = 190, pad = { l: 40, r: 10, t: 10, b: 22 };
   const g = geometry(s, w, h, pad), c = s.ch.c, m = s.ch.m, last = g.n - 1;
   const weekOf = (i) => addDays(s.wk, -7 * (last - i));
@@ -621,13 +679,11 @@ function bigChart(s) {
 
   const node = svg("svg", { class: "chart", viewBox: `0 0 ${w} ${h}`, width: w, height: h, tabindex: 0, role: "img",
     "aria-label": `Kurs und 200-Wochen-Durchschnitt von ${s.n} über ${g.n} Wochen. Pfeiltasten wählen eine Woche.` });
-  // waagerechte Hilfslinien mit runden Werten
   const step = niceStep((g.hi - g.lo) / 3);
   for (let v = Math.ceil(g.lo / step) * step; v < g.hi; v += step) {
     node.append(svg("line", { x1: pad.l, x2: w, y1: g.Y(v), y2: g.Y(v), stroke: "var(--hair)" }),
                 svg("text", { x: pad.l - 6, y: g.Y(v) + 4, "text-anchor": "end", text: axisNum(v) }));
   }
-  // Jahreswechsel auf der Zeitachse
   for (let i = 1; i <= last; i++) {
     const y = weekOf(i).slice(0, 4);
     if (y !== weekOf(i - 1).slice(0, 4)) {
@@ -641,8 +697,8 @@ function bigChart(s) {
     svg("path", { d: g.pricePath, fill: "none", stroke: "var(--ink)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
 
   const cross = svg("line", { y1: pad.t, y2: h - pad.b, stroke: "var(--axis)", visibility: "hidden" });
-  const dotAvg = svg("circle", { r: 4, fill: "var(--ink-2)", stroke: "var(--plane)", "stroke-width": 2 });
-  const dotPrice = svg("circle", { r: 4.5, fill: zoneColor(s.z), stroke: "var(--plane)", "stroke-width": 2 });
+  const dotAvg = svg("circle", { r: 4, fill: "var(--ink-2)", stroke: "var(--card)", "stroke-width": 2 });
+  const dotPrice = svg("circle", { r: 4.5, fill: zoneColor(s.z), stroke: "var(--card)", "stroke-width": 2 });
   node.append(cross, dotAvg, dotPrice);
 
   let at = last;
@@ -678,7 +734,6 @@ function axisNum(v) {
   if (a >= 1e5) return nfPrice.format(v / 1e3) + "\u00a0Tsd.";
   return nfPrice.format(v);
 }
-
 function niceStep(raw) {
   const pow = Math.pow(10, Math.floor(Math.log10(raw)));
   return [1, 2, 2.5, 5, 10].map((k) => k * pow).find((v) => v >= raw) || raw;

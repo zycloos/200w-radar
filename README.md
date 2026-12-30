@@ -20,6 +20,22 @@ Es braucht keinen eigenen Server, keinen App Store und kein Apple-Developer-Kont
 
 - **Push:** eine gebündelte Telegram-Nachricht je Lauf, und nur bei einem Wechsel: „nähert sich“, „am 200W angekommen“, „unter den 200W gefallen“, „testet den 200W von unten“, „zurück über dem 200W“. Dieselbe Meldung für dieselbe Aktie kommt frühestens nach 14 Tagen wieder. Freitags nach US-Börsenschluss kommt ein kurzer Wochenüberblick, sofern dieser Lauf keinen Wechsel meldet – so merkst du, dass das Radar noch läuft. Schlägt ein Lauf fehl, kommt eine Warnung.
 
+## Die Ampel
+
+Zu jeder Aktie zeigt das Dashboard drei Zeichen (Kreis = grün, Dreieck = gelb, Quadrat = rot, leerer Ring = keine Angabe):
+
+| Zeichen | Frage | Grundlage |
+|---|---|---|
+| Bewertung | Ist der Preis im Verhältnis zum Gewinn günstig? | erwartetes KGV gegen den Median der eigenen Branche: unter 85 % grün, über 115 % rot |
+| Geschäft | Ist das Geschäft intakt? | Umsatz und Gewinn gegen Vorjahresquartal, Nettomarge; Schulden über 4× EBITDA stufen herab |
+| Umfeld | Fällt die Aktie allein oder mit ihrer Branche? | Kurs über 6 Monate gegen den Median der Branche: mehr als 5 Punkte schwächer gelb, mehr als 15 rot |
+
+In der Detailansicht stehen dazu die Zahlen: Abstand zum 52-Wochen- und 10-Jahres-Hoch, 6 und 12 Monate gegen Branche und Gesamtliste, KGV, Free-Cashflow-Rendite, Dividendenrendite, Wachstum, Marge, Verschuldung.
+
+Kurse und Vergleiche werden bei jedem Lauf neu berechnet. Bewertungs- und Geschäftszahlen lädt der erste Lauf des Tages von Yahoo und speichert sie in `data/fundamentals.json`; schlägt der Abruf fehl, bleiben die alten Werte stehen. Abschalten: `fundamentals = false` in `config.toml`. Die Regeln der Ampel stehen in `radar/rating.py`.
+
+Die Ampel stellt Zahlen nebeneinander. Sie ist keine Kauf- oder Verkaufsempfehlung.
+
 ## Einrichten
 
 ### 1. Telegram-Bot anlegen

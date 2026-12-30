@@ -206,6 +206,9 @@ def offline_run(monkeypatch, tmp_path):
     monkeypatch.setattr(prices, "fetch_weekly", lambda symbols, cfg, log: (
         {s: world["bars"][s] for s in symbols if s in world["bars"]},
         {s: "Timeout" for s in symbols if s not in world["bars"]}))
+    from radar import fundamentals
+    monkeypatch.setattr(fundamentals, "load_or_refresh", lambda symbols, today, cfg, log: {
+        "date": "2026-12-30", "items": demo.fundamentals(stocks)})
     monkeypatch.setattr(notify, "send", lambda text, log=print: world["sent"].append(text) or True)
     monkeypatch.setenv("DASHBOARD_URL", "https://example.org/radar/")
     monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "test-token")      # send() ist ersetzt, es geht nichts raus

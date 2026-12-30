@@ -15,7 +15,7 @@ import os
 import sys
 from datetime import date, datetime, timedelta, timezone
 
-from . import demo, notify, signals
+from . import demo, notify, rating, signals
 from .config import ROOT, Config, load
 from .universe import SECTORS, get_universe
 
@@ -40,7 +40,8 @@ def write_json(path, payload, indent=None) -> None:
 
 
 def analyse(stocks: list[dict], bars: dict, errors: dict, state: dict, previous: dict,
-            cfg: Config, today: date) -> tuple[list[dict], list[dict], list[dict]]:
+            cfg: Config, today: date, fundamentals: dict | None = None,
+            ) -> tuple[list[dict], list[dict], list[dict]]:
     """Rechnet alle Aktien durch. Gibt (Aktien fürs Dashboard, Ausgelassene, Meldungen) zurück.
 
     `state["tickers"]` wird dabei fortgeschrieben.
@@ -81,7 +82,8 @@ def analyse(stocks: list[dict], bars: dict, errors: dict, state: dict, previous:
                 "d": round(m.dist, 2), "d4": None if m.dist_4w is None else round(m.dist_4w, 2),
                 "sl": None if m.wma_slope is None else round(m.wma_slope, 2),
                 "z": entry["zone"], "t": m.touched, "lc": m.last_contact, "lb": m.lookback_weeks,
-                "since": entry["since"], "wk": m.week, "stale": False}
+                "since": entry["since"], "wk": m.week, "stale": False,
+                **signals.extras(bars[symbol])}
         if entry["zone"] != "far":                   # Charts nur für Aktien in Reichweite
             item["ch"] = {"c": m.chart_close, "m": m.chart_wma}
         out.append(item)
@@ -89,6 +91,7 @@ def analyse(stocks: list[dict], bars: dict, errors: dict, state: dict, previous:
     for symbol in set(tickers) - {s["symbol"] for s in stocks}:
         del tickers[symbol]                          # aus dem Universum gefallen
     state["initialized"] = True
+    rating.apply(out, fundamentals or {})
     out.sort(key=lambda s: abs(s["d"]))
     rank = {kind: i for i, kind in enumerate(notify.GROUPS)}
     events.sort(key=lambda e: (rank[e["event"]], abs(e["dist"])))
@@ -96,7 +99,7 @@ def analyse(stocks: list[dict], bars: dict, errors: dict, state: dict, previous:
 
 
 def build_data(universe: dict, stocks: list[dict], skipped: list[dict], state: dict,
-               cfg: Config, now: datetime, is_demo: bool) -> dict:
+               cfg: Config, now: datetime, is_demo: bool, fundamentals_date: str = "") -> dict:
     counts = {zone: 0 for zone in signals.ZONES}
     for s in stocks:
         counts[s["z"]] += 1
@@ -110,6 +113,7 @@ def build_data(universe: dict, stocks: list[dict], skipped: list[dict], state: d
             "rule": f"Top {u.top_per_sector} je Branche + Top {u.top_overall} gesamt",
         },
         "weeks": cfg.data.weeks,
+        "fundamentals_date": fundamentals_date,
         "zones": {"touch": cfg.zones.touch, "near": cfg.zones.near, "watch": cfg.zones.watch},
         "sectors": SECTORS,
         "counts": counts,
@@ -160,9 +164,15 @@ def run_real(cfg: Config, send_push: bool) -> None:
         raise RuntimeError(f"Nur {len(bars)} von {len(stocks)} Aktien mit Kursdaten – Lauf verworfen, "
                            "alter Stand bleibt erhalten.")
 
-    out, skipped, events = analyse(stocks, bars, errors, state, previous, cfg, today)
+    fund = {"date": "", "items": {}}
+    if cfg.data.fundamentals:
+        from .fundamentals import load_or_refresh
+        fund = load_or_refresh([s["symbol"] for s in stocks if s["symbol"] in bars], today, cfg.data, log)
+
+    out, skipped, events = analyse(stocks, bars, errors, state, previous, cfg, today, fund["items"])
     state["log"] = (events + state.get("log", []))[:LOG_LENGTH]
-    data = build_data(universe, out, skipped, state, cfg, now, is_demo=False)
+    data = build_data(universe, out, skipped, state, cfg, now, is_demo=False,
+                      fundamentals_date=fund.get("date", ""))
     write_json(DATA_JSON, data)
     write_json(STATE_JSON, state, indent=1)
     log(f"{len(out)} Aktien ausgewertet, {len(skipped)} ausgelassen, {len(events)} Meldungen. "
@@ -196,9 +206,10 @@ def run_demo(cfg: Config) -> None:
     state: dict = {}
     analyse(stocks, {k: v.iloc[:-1] for k, v in bars.items()}, {}, state, {}, cfg,
             today - timedelta(days=7))
-    out, skipped, events = analyse(stocks, bars, {}, state, {}, cfg, today)
+    out, skipped, events = analyse(stocks, bars, {}, state, {}, cfg, today, demo.fundamentals(stocks))
     state["log"] = events
-    data = build_data(universe, out, skipped, state, cfg, now, is_demo=True)
+    data = build_data(universe, out, skipped, state, cfg, now, is_demo=True,
+                      fundamentals_date=today.isoformat())
     write_json(DATA_JSON, data)
     log(f"Probelauf: {len(out)} Beispiel-Aktien, {len(events)} Meldungen. Zonen: {data['counts']}")
     log(notify.build_events_message(events, data["counts"], len(out), today,

@@ -46,6 +46,7 @@ class Data:
     chart_weeks: int = 156
     workers: int = 4
     pause: float = 0.35
+    fundamentals: bool = True
 
 
 @dataclass

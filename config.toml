@@ -29,3 +29,4 @@ history = "10y"         # Kurshistorie, die geladen wird
 chart_weeks = 156       # Wochen pro Mini-Chart im Dashboard
 workers = 4             # parallele Abrufe bei Yahoo
 pause = 0.35            # Sekunden Pause pro Abruf (schont das Yahoo-Limit)
+fundamentals = true     # Bewertungs- und Geschäftszahlen für die Ampel (einmal täglich)

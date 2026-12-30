@@ -251,3 +251,22 @@ def test_weekly_summary_only_once_and_only_after_us_close():
     assert not summary_due({"summary_week": "2027-W01"}, cfg, friday_close)   # schon verschickt
     cfg.alerts.weekly_summary = False
     assert not summary_due({}, cfg, friday_close)
+
+
+def test_telegram_failure_keeps_data_and_repeats_start_message(offline_run, monkeypatch):
+    import json
+    run, world, tmp = offline_run
+
+    def broken(text, log=print):
+        raise RuntimeError("Telegram-Fehler 401: Unauthorized")
+    monkeypatch.setattr(notify, "send", broken)
+    assert run.main([]) == 0                                   # Lauf gilt trotzdem als gelungen
+    data = json.loads((tmp / "docs" / "data.json").read_text(encoding="utf-8"))
+    assert len(data["stocks"]) == 88 and "401" in data["push_error"]
+    state = json.loads((tmp / "data" / "state.json").read_text(encoding="utf-8"))
+    assert state["initialized"] is False                       # Start-Nachricht steht noch aus
+
+    monkeypatch.setattr(notify, "send", lambda text, log=print: world["sent"].append(text) or True)
+    assert run.main([]) == 0
+    assert "Start" in world["sent"][0]
+    assert "push_error" not in json.loads((tmp / "docs" / "data.json").read_text(encoding="utf-8"))

@@ -318,6 +318,7 @@ function renderHead() {
   if (DATA.demo) notes.push("Beispieldaten: Alle Firmen und Kurse hier sind erfunden. Nach dem ersten echten Lauf stehen hier deine Aktien.");
   else if (ageDays > 4) notes.push(`Die Daten sind ${Math.floor(ageDays)} Tage alt. Der tägliche Lauf ist offenbar ausgefallen – schau im Actions-Tab deines Repositories nach.`);
   if (u.fallback) notes.push("Die ETF-Bestandsliste war nicht ladbar. Angezeigt wird die eingebaute Notfall-Liste mit weniger Aktien.");
+  if (DATA.push_error) notes.push("Die Telegram-Nachricht des letzten Laufs kam nicht an (" + DATA.push_error.slice(0, 60) + "). Prüfe die Secrets TELEGRAM_BOT_TOKEN und TELEGRAM_CHAT_ID im Repository.");
   const stale = DATA.stocks.filter((s) => s.stale).length;
   if (stale) notes.push(`${stale} Aktien zeigen den Stand eines früheren Laufs, weil ihr Kurs heute nicht abrufbar war.`);
   const box = $("#notice");

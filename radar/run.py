@@ -169,7 +169,18 @@ def run_real(cfg: Config, send_push: bool) -> None:
         f"Zonen: {data['counts']}")
     if send_push:
         weekly = not first_run and not events and summary_due(state, cfg, now)
-        push(events, data, first_run, cfg, today, weekly)
+        try:
+            push(events, data, first_run, cfg, today, weekly)
+        except Exception as exc:
+            # Ein Telegram-Problem darf die frischen Daten nicht verwerfen: Dashboard und Zustand
+            # bleiben gespeichert, der Fehler steht im Log und im Dashboard.
+            log(f"::error title=Telegram::{exc}")
+            data["push_error"] = str(exc)[:200]
+            write_json(DATA_JSON, data)
+            if first_run:                       # Start-Nachricht beim nächsten Lauf nachholen
+                state["initialized"] = False
+                write_json(STATE_JSON, state, indent=1)
+            return
         if weekly:      # erst nach dem Versand merken, damit ein Fehlschlag nachgeholt wird
             state["summary_week"] = "{}-W{:02d}".format(*now.isocalendar()[:2])
             write_json(STATE_JSON, state, indent=1)

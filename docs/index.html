@@ -180,6 +180,24 @@ h3 { margin: 16px 0 6px; font-size: 14px; font-weight: 600; color: var(--ink-2);
 .facts dt { font-size: 12.5px; color: var(--ink-2); }
 .facts dd { font-size: 15px; font-variant-numeric: tabular-nums; }
 
+.amp3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.amp-cell { padding: 12px 6px 10px; border-radius: 14px; background: var(--tint); text-align: center; }
+.amp-cell svg { display: block; margin: 0 auto 6px; }
+.amp-cell .t { font-size: 15px; font-weight: 700; line-height: 1.2; }
+.amp-cell .x { font-size: 12px; color: var(--ink-2); }
+.detail .readout { margin-top: 14px; }
+.gauges { display: grid; row-gap: 12px; margin-top: 14px; }
+.gauge .gl { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; color: var(--ink-2); }
+.gauge .gl b { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 8px; margin-top: 5px; border-radius: 4px; background: var(--tint); }
+.track .fill { height: 100%; border-radius: 4px; min-width: 2px; }
+.track .mark { position: absolute; top: -4px; width: 2px; height: 16px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
+.hint { margin-top: -6px; font-size: 12px; color: var(--ink-2); }
+.more { margin-top: 10px; }
+.more > summary { padding: 10px 0 4px; }
+.why li { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+.why b { color: var(--ink); font-weight: 600; }
+
 /* Fuß */
 footer { margin-top: 30px; padding: 0 4px; font-size: 13px; color: var(--ink-2); }
 footer p + p, footer details { margin-top: 8px; }
@@ -650,13 +668,48 @@ function sparkline(s) {
   return node;
 }
 
+const VERDICT = {
+  v: { g: "günstig", y: "fair", r: "teuer" },
+  q: { g: "wächst", y: "gemischt", r: "schwach" },
+  u: { g: "hält mit", y: "schwächer", r: "fällt allein" },
+};
+
+// Balken von 0 bis `full`; `value` füllt ihn, `mark` setzt optional einen Strich (z. B. heutiger Stand).
+function gauge(label, valueText, value, full, color, mark) {
+  const fill = Math.max(0, Math.min(1, Math.abs(value) / full)) * 100;
+  const track = el("div", { class: "track" }, el("div", { class: "fill", style: `width:${fill}%;background:${color}` }));
+  if (mark != null) track.append(el("div", { class: "mark", style: `left:${Math.max(0, Math.min(1, Math.abs(mark) / full)) * 100}%` }));
+  return el("div", { class: "gauge" },
+    el("div", { class: "gl" }, el("span", { text: label }), el("b", { text: valueText })), track);
+}
+
 function detailEl(s) {
   const box = el("div", { class: "detail" });
-  if (s.amp) box.append(el("div", { class: "amp" }, AMPEL.map(([k, name]) => el("div", { class: "amp-row" },
-    light(s.amp[k][0], 14),
-    el("div", {}, el("div", { class: "t", text: name }), el("div", { class: "x", text: s.amp[k][1] }))))));
-  if (s.ch) { box.append(el("h3", { text: "Kurs und 200W, drei Jahre" })); box.append(...bigChart(s)); }
 
+  // 1. Ampel: drei Kacheln mit je einem Wort
+  if (s.amp) box.append(el("div", { class: "amp3" }, AMPEL.map(([k, name]) => el("div", { class: "amp-cell", title: s.amp[k][1] },
+    light(s.amp[k][0], 16),
+    el("div", { class: "t", text: VERDICT[k][s.amp[k][0]] || "keine Angabe" }),
+    el("div", { class: "x", text: name })))));
+
+  // 2. Chart
+  if (s.ch) box.append(...bigChart(s));
+
+  // 3. Zwei Balken: wie weit vom Hoch, wie tief früher unter dem 200W
+  const past = BACK && !BACK.demo && BACK.by_stock && BACK.by_stock[s.s];
+  const bars = [];
+  if (s.hi != null) bars.push(gauge("Vom 52-Wochen-Hoch entfernt", pct(s.hi), s.hi, 60, "var(--ink-2)"));
+  if (past && past.deep < 0) {
+    const full = Math.max(Math.abs(past.deep), 10);
+    bars.push(gauge("Früher bis so tief unter dem 200W", pct(past.deep), past.deep, full, "var(--cool)", s.d < 0 ? s.d : null));
+    if (s.d < 0) bars.push(el("p", { class: "hint", text: "Der Strich zeigt den heutigen Stand." }));
+  }
+  if (bars.length) box.append(el("div", { class: "gauges" }, bars));
+
+  // 4. Alles Weitere eingeklappt
+  const more = el("details", { class: "more" }, el("summary", { text: "Alle Zahlen" }));
+  if (s.amp) more.append(el("h3", { text: "Ampel im Einzelnen" }),
+    el("ul", { class: "why" }, AMPEL.map(([k, name]) => el("li", {}, el("b", { text: name + ": " }), s.amp[k][1]))));
   const delta = s.d4 == null ? null : s.d - s.d4;
   const facts = [
     ["Kurs", price(s.p, s.cur)],
@@ -667,11 +720,10 @@ function detailEl(s) {
     [`In der Zone „${ZONES[s.z].title}“ seit`, dmy(s.since)],
   ];
   if (s.stale) facts.push(["Hinweis", "Stand eines früheren Laufs"]);
-  box.append(el("h3", { text: "Lage zum 200W" }), factsEl(facts));
-
+  more.append(el("h3", { text: "Lage zum 200W" }), factsEl(facts));
   if (s.hi !== undefined) {
     const versus = (own, rel) => own == null ? "–" : pct(own) + (rel == null ? "" : ` (${nf1.format(Math.abs(rel))} Punkte ${rel >= 0 ? "besser" : "schwächer"})`);
-    box.append(el("h3", { text: "Kursverlauf im Vergleich" }), factsEl([
+    more.append(el("h3", { text: "Kursverlauf im Vergleich" }), factsEl([
       ["Abstand zum 52-Wochen-Hoch", pct(s.hi)],
       ["Abstand zum 10-Jahres-Hoch", pct(s.ath)],
       ["6 Monate, gegen Branche", versus(s.r6, s.rs6)],
@@ -680,18 +732,15 @@ function detailEl(s) {
       ["12 Monate, gegen alle Aktien hier", versus(s.r12, s.rm12)],
     ]));
   }
-  const past = BACK && !BACK.demo && BACK.by_stock && BACK.by_stock[s.s];
-  if (past) {
-    box.append(el("h3", { text: `Frühere Ausflüge unter den 200W (${nf1.format(past.years)} Jahre)` }), factsEl([
-      ["Tiefster Stand unter dem 200W", pct(Math.min(past.deep, 0))],
-      ["Längste Phase darunter", past.longest >= 78 ? nf1.format(past.longest / 52) + " Jahre" : past.longest + " Wochen"],
-      ["Ankünfte am 200W von oben", String(past.arrivals)],
-      ["Käufe nach der Regel", String(past.buys.length)],
-    ]));
-  }
+  if (past) more.append(el("h3", { text: `Frühere Ausflüge unter den 200W (${nf1.format(past.years)} Jahre)` }), factsEl([
+    ["Tiefster Stand unter dem 200W", pct(Math.min(past.deep, 0))],
+    ["Längste Phase darunter", past.longest >= 78 ? nf1.format(past.longest / 52) + " Jahre" : past.longest + " Wochen"],
+    ["Ankünfte am 200W von oben", String(past.arrivals)],
+    ["Käufe nach der Regel", String(past.buys.length)],
+  ]));
   if (s.f) {
     const f = s.f, x = (v, unit = "") => v == null ? "–" : nf1.format(v) + unit;
-    box.append(el("h3", { text: "Bewertung und Geschäft" }), factsEl([
+    more.append(el("h3", { text: "Bewertung und Geschäft" }), factsEl([
       ["KGV, erwartete Gewinne", x(f.pe)],
       ["KGV, letzte 12 Monate", x(f.pet)],
       ["Free-Cashflow-Rendite", x(f.fcf, "\u00a0%")],
@@ -702,6 +751,7 @@ function detailEl(s) {
       ["Schulden zu EBITDA", x(f.debt, "×")],
     ]));
   }
+  box.append(more);
   return box;
 }
 const factsEl = (facts) => el("dl", { class: "facts" }, facts.map(([k, v]) => el("div", {}, el("dt", { text: k }), el("dd", { text: v }))));
@@ -721,11 +771,11 @@ function bigChart(s) {
   const readout = el("p", { class: "readout", "aria-live": "off" });
   function show(i) {
     const d = m[i] == null ? null : (c[i] / m[i] - 1) * 100;
-    readout.replaceChildren(
+    readout.replaceChildren(...[
       el("span", {}, el("span", { class: "key" }), "Kurs", el("b", { text: price(c[i]) })),
       el("span", {}, el("span", { class: "key avg" }), "200W", el("b", { text: m[i] == null ? "–" : price(m[i]) })),
       el("span", {}, "Abstand", el("b", { text: pct(d) })),
-      el("span", { class: "wk", text: i === last ? `Woche bis ${dmy(weekOf(i))} (aktuell), Kurse in ${s.cur || "Handelswährung"}` : `Woche bis ${dmy(weekOf(i))}` }));
+      i === last ? null : el("span", { class: "wk", text: `Woche bis ${dmy(weekOf(i))}` })].filter(Boolean));
   }
 
   const node = svg("svg", { class: "chart", viewBox: `0 0 ${w} ${h}`, width: w, height: h, tabindex: 0, role: "img",
@@ -737,7 +787,7 @@ function bigChart(s) {
   }
   for (let i = 1; i <= last; i++) {
     const y = weekOf(i).slice(0, 4);
-    if (y !== weekOf(i - 1).slice(0, 4)) {
+    if (y !== weekOf(i - 1).slice(0, 4) && g.X(i) < w - 34) {
       node.append(svg("line", { x1: g.X(i), x2: g.X(i), y1: h - pad.b, y2: h - pad.b + 4, stroke: "var(--axis)" }),
                   svg("text", { x: g.X(i) + 3, y: h - 6, text: y }));
     }

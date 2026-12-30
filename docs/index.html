@@ -700,9 +700,10 @@ function detailEl(s) {
   const bars = [];
   if (s.hi != null) bars.push(gauge("Vom 52-Wochen-Hoch entfernt", pct(s.hi), s.hi, 60, "var(--ink-2)"));
   if (past && past.deep < 0) {
-    const full = Math.max(Math.abs(past.deep), 10);
-    bars.push(gauge("Früher bis so tief unter dem 200W", pct(past.deep), past.deep, full, "var(--cool)", s.d < 0 ? s.d : null));
-    if (s.d < 0) bars.push(el("p", { class: "hint", text: "Der Strich zeigt den heutigen Stand." }));
+    // feste Skala bis 60 %, damit die Balken verschiedener Aktien vergleichbar sind
+    const span = Math.round(past.deep_years || past.years);
+    bars.push(gauge(`Tiefster Stand unter dem 200W in ${span} Jahren`, pct(past.deep), past.deep, 60, "var(--cool)", s.d < 0 ? s.d : null));
+    if (s.d < 0) bars.push(el("p", { class: "hint", text: "Der Strich zeigt den heutigen Stand unter dem 200W." }));
   }
   if (bars.length) box.append(el("div", { class: "gauges" }, bars));
 
@@ -732,8 +733,8 @@ function detailEl(s) {
       ["12 Monate, gegen alle Aktien hier", versus(s.r12, s.rm12)],
     ]));
   }
-  if (past) more.append(el("h3", { text: `Frühere Ausflüge unter den 200W (${nf1.format(past.years)} Jahre)` }), factsEl([
-    ["Tiefster Stand unter dem 200W", pct(Math.min(past.deep, 0))],
+  if (past) more.append(el("h3", { text: "Frühere Ausflüge unter den 200W" }), factsEl([
+    [`Tiefster Stand, letzte ${Math.round(past.deep_years || past.years)} Jahre`, pct(Math.min(past.deep, 0))],
     ["Längste Phase darunter", past.longest >= 78 ? nf1.format(past.longest / 52) + " Jahre" : past.longest + " Wochen"],
     ["Ankünfte am 200W von oben", String(past.arrivals)],
     ["Käufe nach der Regel", String(past.buys.length)],

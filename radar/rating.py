@@ -14,10 +14,11 @@ GOOD, MID, BAD = "g", "y", "r"
 
 
 def de(value: float, digits: int = 1, sign: bool = False) -> str:
-    text = f"{abs(value):.{digits}f}".replace(".", ",")
+    rounded = round(value, digits) + 0.0          # -0.0 wird zu 0.0, damit nie "−0" erscheint
+    text = f"{abs(rounded):.{digits}f}".replace(".", ",")
     if sign:
-        return ("+" if value > 0 else "−" if value < 0 else "±") + text
-    return ("−" if value < 0 else "") + text
+        return ("+" if rounded > 0 else "−" if rounded < 0 else "±") + text
+    return ("−" if rounded < 0 else "") + text
 
 
 def sector_medians(stocks: list[dict], key, minimum: int = 5) -> dict[str, float]:

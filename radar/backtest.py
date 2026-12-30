@@ -31,6 +31,7 @@ from .config import ROOT, load
 OUT = ROOT / "docs" / "backtest.json"
 CALM = 13            # Wochen über dem Durchschnitt, bevor eine Berührung als neue Ankunft zählt
 TROUGH = 104         # Wochen nach dem Kauf, in denen der Tiefpunkt gesucht wird
+RECENT = 1040        # Wochen (20 Jahre), auf die sich die Kennzahlen je Aktie beziehen
 HORIZONS = {"1": 52, "3": 156, "5": 260}
 BINS = [(0, 5), (5, 10), (10, 20), (20, 30), (30, 50), (50, 101)]
 
@@ -74,8 +75,10 @@ def analyse_stock(bars: pd.DataFrame, weeks: int = 200) -> dict | None:
         entries.append(item)
 
     valid = ~np.isnan(sma)
-    dist = (close[valid] / sma[valid] - 1) * 100
-    under = close[valid] < sma[valid]
+    # "Wie tief früher" nur aus den letzten 20 Jahren: ältere Einbrüche sagen wenig über die heutige Firma
+    recent_close, recent_sma = close[valid][-RECENT:], sma[valid][-RECENT:]
+    dist = (recent_close / recent_sma - 1) * 100
+    under = recent_close < recent_sma
     longest = run = 0
     for flag in under:
         run = run + 1 if flag else 0
@@ -86,7 +89,8 @@ def analyse_stock(bars: pd.DataFrame, weeks: int = 200) -> dict | None:
         base[key] = ((close[idx + span] / close[idx] - 1) * 100).tolist() if len(idx) else []
     return {"entries": entries, "ignored": ignored, "arrivals": arrivals,
             "deep": round(float(dist.min()), 1), "longest": int(longest),
-            "years": round(int(valid.sum()) / 52, 1), "first": dates[weeks - 1], "base": base}
+            "years": round(int(valid.sum()) / 52, 1), "deep_years": round(len(dist) / 52, 1),
+            "first": dates[weeks - 1], "base": base}
 
 
 def share(values: list[float], test) -> float | None:
@@ -131,7 +135,7 @@ def summarise(results: dict[str, dict], names: dict[str, str]) -> dict:
         },
         "by_stock": {
             symbol: {"n": names.get(symbol, symbol), "deep": r["deep"], "longest": r["longest"],
-                     "arrivals": r["arrivals"], "years": r["years"],
+                     "arrivals": r["arrivals"], "years": r["years"], "deep_years": r["deep_years"],
                      "buys": [{k: e[k] for k in ("date", "trough", "r1", "r3", "ath_weeks")} for e in r["entries"]]}
             for symbol, r in results.items()
         },

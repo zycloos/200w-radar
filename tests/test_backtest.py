@@ -47,3 +47,10 @@ def test_short_history_and_summary_shape():
     assert s["stocks"] == 1 and s["entries"] == 2 and s["by_stock"]["A"]["n"] == "Alpha"
     assert sum(s["trough"]["hist"]) == s["trough"]["n"] and len(s["trough"]["bins"]) == 6
     assert set(s["returns"]) == {"1", "3", "5"} and s["returns"]["1"]["base_median"] is not None
+
+
+def test_depth_uses_only_last_twenty_years():
+    old_crash = np.concatenate([np.linspace(100, 200, 300), np.full(60, 60.0), np.linspace(60, 200, 100)])
+    calm = np.linspace(200, 600, 1100) * (1 + 0.02 * np.sin(np.arange(1100) / 9))
+    result = analyse_stock(bars(np.concatenate([old_crash, calm])))
+    assert result["deep_years"] == 20.0 and result["deep"] > -20      # der alte Absturz zählt nicht mehr

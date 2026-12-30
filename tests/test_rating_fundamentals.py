@@ -124,3 +124,9 @@ def test_fundamentals_once_per_day_and_keep_old_values(monkeypatch, tmp_path):
     monkeypatch.setattr(FakeTicker, "info", property(lambda self: (_ for _ in ()).throw(TimeoutError())))
     later = fundamentals.load_or_refresh(["OK", "BAD"], date(2026, 12, 31), cfg, logs.append)
     assert later["items"] == first["items"] and later["date"] == "2026-12-30"   # alte Werte bleiben
+
+
+def test_no_minus_zero_in_texts():
+    assert rating.de(-0.04, 0, sign=True) == "±0" and rating.de(-0.04, 0) == "0"
+    assert rating.de(-0.6, 0, sign=True) == "−1" and rating.de(2.44, 1) == "2,4"
+    assert "Branche ±0 %" in rating.context({"r6": 3.0, "rs6": 3.2})[1]

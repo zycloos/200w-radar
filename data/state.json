@@ -703,10 +703,12 @@
    "alerts": {}
   },
   "ETN": {
-   "zone": "watch",
-   "since": "2026-12-30",
+   "zone": "near",
+   "since": "2026-12-31",
    "below": false,
-   "alerts": {}
+   "alerts": {
+    "approach": "2026-12-31"
+   }
   },
   "ADP": {
    "zone": "far",
@@ -805,16 +807,18 @@
    "alerts": {}
   },
   "RIO.L": {
-   "zone": "watch",
-   "since": "2026-12-30",
+   "zone": "far",
+   "since": "2026-12-31",
    "below": false,
    "alerts": {}
   },
   "BMY": {
-   "zone": "near",
-   "since": "2026-12-30",
+   "zone": "touch",
+   "since": "2026-12-31",
    "below": false,
-   "alerts": {}
+   "alerts": {
+    "touch": "2026-12-31"
+   }
   },
   "OR.PA": {
    "zone": "far",
@@ -1105,8 +1109,8 @@
    "alerts": {}
   },
   "FCX": {
-   "zone": "watch",
-   "since": "2026-12-30",
+   "zone": "far",
+   "since": "2026-12-31",
    "below": false,
    "alerts": {}
   },
@@ -1255,10 +1259,12 @@
    "alerts": {}
   },
   "O": {
-   "zone": "near",
-   "since": "2026-12-30",
+   "zone": "touch",
+   "since": "2026-12-31",
    "below": false,
-   "alerts": {}
+   "alerts": {
+    "touch": "2026-12-31"
+   }
   },
   "CRH": {
    "zone": "below",
@@ -1652,5 +1658,36 @@
   }
  },
  "initialized": true,
- "log": []
+ "log": [
+  {
+   "date": "2026-12-31",
+   "event": "touch",
+   "symbol": "BMY",
+   "name": "Bristol Myers Squibb",
+   "dist": 0.45,
+   "last_contact": "2026-12-25",
+   "lookback_weeks": 323,
+   "via_low": false
+  },
+  {
+   "date": "2026-12-31",
+   "event": "touch",
+   "symbol": "O",
+   "name": "Realty Income",
+   "dist": 0.62,
+   "last_contact": "2026-12-25",
+   "lookback_weeks": 323,
+   "via_low": false
+  },
+  {
+   "date": "2026-12-31",
+   "event": "approach",
+   "symbol": "ETN",
+   "name": "Eaton",
+   "dist": 4.36,
+   "last_contact": "2026-12-18",
+   "lookback_weeks": 323,
+   "via_low": false
+  }
+ ]
 }
